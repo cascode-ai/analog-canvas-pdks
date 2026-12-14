@@ -1,0 +1,126 @@
+{
+  "devices": [
+    {
+      "id": "lesson-resistor",
+      "libraryId": "lesson_pr",
+      "masterName": "lesson_resistor",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "resistor",
+      "deviceClass": "resistor",
+      "nativeSource": "lesson.lib.spice",
+      "terminals": [
+        {
+          "targetName": "1",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "2",
+          "pinName": "2",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": []
+    },
+    {
+      "id": "lesson-nmos",
+      "libraryId": "lesson_pr",
+      "masterName": "lesson_nmos",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "nativeSource": "lesson.lib.spice",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": []
+    },
+    {
+      "id": "lesson-pmos",
+      "libraryId": "lesson_pr",
+      "masterName": "lesson_pmos",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pmos",
+      "deviceClass": "mos",
+      "nativeSource": "lesson.lib.spice",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": []
+    },
+    {
+      "id": "lesson-capacitor",
+      "libraryId": "lesson_pr",
+      "masterName": "lesson_capacitor",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "capacitor",
+      "deviceClass": "capacitor",
+      "nativeSource": "lesson.lib.spice",
+      "terminals": [
+        {
+          "targetName": "1",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "2",
+          "pinName": "2",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "cval",
+          "label": "C",
+          "required": false,
+          "editor": "text",
+          "unitHint": "F",
+          "placeholder": "1p",
+          "defaultValue": "1p",
+          "help": "Capacitance in farads",
+          "displayRole": "value",
+          "targetDefaultValue": "1p",
+          "spiceOrder": 0
+        }
+      ]
+    }
+  ]
+}

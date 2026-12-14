@@ -1,0 +1,16 @@
+.lib nominal
+.subckt lesson_resistor 1 2
+R1 1 2 1k
+.ends
+.subckt lesson_nmos D G S B
+.model ncore nmos level=1 vto=0.5 kp=4m
+M1 D G S B ncore w=1u l=1u
+.ends
+.subckt lesson_pmos D G S B
+.model pcore pmos level=1 vto=-0.5 kp=4m
+M1 D G S B pcore w=1u l=1u
+.ends
+.subckt lesson_capacitor 1 2 cval=1p
+C1 1 2 {cval}
+.ends
+.endl nominal

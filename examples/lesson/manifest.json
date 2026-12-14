@@ -1,0 +1,31 @@
+{
+  "contractVersion": 1,
+  "id": "lesson",
+  "label": "lesson",
+  "order": 100,
+  "libraryId": "lesson_pr",
+  "revision": "2a2f8d5986c9958f15d76825e3211a22da2c90177ad36f6250f80d418dc5a29f",
+  "source": "https://github.com/cascode-ai/analog-canvas-pdks",
+  "license": "AGPL-3.0-only AND CC0-1.0",
+  "targets": {
+    "resistor": "lesson_resistor",
+    "nmos": "lesson_nmos",
+    "pmos": "lesson_pmos",
+    "capacitor": "lesson_capacitor"
+  },
+  "profile": "lesson/profile.json",
+  "directory": "lesson",
+  "engine": "builtin",
+  "evidence": {
+    "model": "2a2f8d5986c9958f15d76825e3211a22da2c90177ad36f6250f80d418dc5a29f",
+    "simulator": "a43b08726c808f67ea854519c99d1ec3eee3dcced73899cd53966888ad0f9766",
+    "startup": "5ad94681e17bba379ac84d01fe7773458b34f9bbd77c127a3738f1af47ad5634",
+    "references": "8e848b1322d3543109c53d3b3e8de5e56f0cf0ed9bb774aadb844f7edfe5b20c",
+    "inputs": [
+      "fixtures/process-references/lesson.json"
+    ]
+  },
+  "masterPrefixes": [
+    "lesson_"
+  ]
+}
