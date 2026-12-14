@@ -1,0 +1,13 @@
+The resistor, lesson.sp and scaffold come from the CC0-1.0 example in
+cascode-ai/analog-canvas scripts/lib/pdk-template.mjs at
+d88568329026f23785aad5477f31dc13cfddc21f.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The new synthetic MOS and capacitor cards, native.sp, inverter design,
+measurements and changes to the declarations and fixtures are original
+Analog Canvas PDKs material under AGPL-3.0-only. Redistribution is permitted
+under these terms. See licenses/AGPL.md. Source and author history:
+https://github.com/cascode-ai/analog-canvas-pdks/tree/main/examples/lesson
+
+No foundry data. No simulator, startup file or Canvas symbols are bundled.
+Use only for teaching at the documented conditions.

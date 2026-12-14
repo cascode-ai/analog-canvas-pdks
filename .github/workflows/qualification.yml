@@ -10,6 +10,49 @@ permissions:
   contents: read
 
 jobs:
+  onboarding:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pdks
+          persist-credentials: false
+      - name: Fetch the public SDK anonymously
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          sha="$(jq -er '.canvas' pdks/sdk.json)"
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          git init canvas
+          git -C canvas -c credential.helper= fetch --depth 1 https://github.com/cascode-ai/analog-canvas.git "$sha"
+          git -C canvas checkout --detach FETCH_HEAD
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: canvas/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: canvas/pnpm-lock.yaml
+      - name: Compare the synthetic references and rehearse rollback
+        working-directory: pdks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ngspice
+          pnpm --dir ../canvas install --frozen-lockfile --ignore-scripts
+          node examples/native.mjs
+          node examples/rehearse.mjs ../canvas
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teaching-only
+          path: |
+            pdks/plan/lesson-*/inventory.json
+            pdks/plan/lesson-*/verified/
+            pdks/plan/lesson-*/restored/
+            canvas/output/pdk/lesson-v0.2.0.json.gz*
+          if-no-files-found: error
+
   qualification:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

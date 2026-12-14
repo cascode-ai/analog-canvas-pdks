@@ -1,0 +1,66 @@
+[
+  {
+    "master": "lesson_resistor",
+    "profileId": "lesson-ngspice46-v1",
+    "section": "nominal",
+    "circuit": "XR p 0 lesson_resistor",
+    "stimulus": "VBIAS p 0 1\n.temp 27\n.control\nop\nwrite out.raw i(vbias)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vbias)",
+        "value": -0.001,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 0
+      }
+    ]
+  },
+  {
+    "master": "lesson_nmos",
+    "profileId": "lesson-ngspice46-v1",
+    "section": "nominal",
+    "circuit": "XN out input 0 0 lesson_nmos\nXP out input rail rail lesson_pmos\nXR out rail lesson_resistor",
+    "stimulus": "VDD rail 0 1.5\nVIN input 0 1.5\n.temp 27\n.control\nop\nwrite out.raw v(out)\n.endc",
+    "expected": [
+      {
+        "probe": "v(out)",
+        "value": 0.348612152276398,
+        "absoluteTolerance": 0.000001,
+        "relativeTolerance": 0
+      }
+    ]
+  },
+  {
+    "master": "lesson_pmos",
+    "profileId": "lesson-ngspice46-v1",
+    "section": "nominal",
+    "circuit": "XN out input 0 0 lesson_nmos\nXP out input rail rail lesson_pmos\nXR out 0 lesson_resistor",
+    "stimulus": "VDD rail 0 1.5\nVIN input 0 0\n.temp 27\n.control\nop\nwrite out.raw v(out)\n.endc",
+    "expected": [
+      {
+        "probe": "v(out)",
+        "value": 1.1513878477236,
+        "absoluteTolerance": 0.000001,
+        "relativeTolerance": 0
+      }
+    ]
+  },
+  {
+    "master": "lesson_capacitor",
+    "profileId": "lesson-ngspice46-v1",
+    "section": "nominal",
+    "circuit": "XC c 0 lesson_capacitor",
+    "stimulus": "VCAP c 0 dc 0 ac 1\n.temp 27\n.control\nac lin 1 1meg 1meg\nwrite out.raw i(vcap)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vcap)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": -0.0000062831853071796,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 0
+      }
+    ]
+  }
+]

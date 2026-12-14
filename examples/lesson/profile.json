@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "lesson-ngspice46-v1",
+  "displayName": "lesson synthetic example",
+  "platform": "emscripten/wasm32",
+  "simulator": {
+    "name": "ngspice",
+    "version": "ngspice-46",
+    "binarySha256": "a43b08726c808f67ea854519c99d1ec3eee3dcced73899cd53966888ad0f9766"
+  },
+  "models": {
+    "libraryId": "lesson_pr",
+    "id": "lesson-example",
+    "contentSha256": "2a2f8d5986c9958f15d76825e3211a22da2c90177ad36f6250f80d418dc5a29f",
+    "library": {
+      "directive": "lib",
+      "runtimePath": "/opt/lesson/lesson.lib.spice",
+      "sections": [
+        "nominal"
+      ]
+    }
+  },
+  "cellLibraries": [],
+  "startup": {
+    "filetype": "ascii",
+    "contentSha256": "5ad94681e17bba379ac84d01fe7773458b34f9bbd77c127a3738f1af47ad5634"
+  },
+  "browser": {
+    "platform": "emscripten/wasm32",
+    "simulator": {
+      "binarySha256": "a43b08726c808f67ea854519c99d1ec3eee3dcced73899cd53966888ad0f9766"
+    },
+    "models": {
+      "root": "/opt/lesson",
+      "contentSha256": "2a2f8d5986c9958f15d76825e3211a22da2c90177ad36f6250f80d418dc5a29f"
+    },
+    "references": [
+      {
+        "master": "lesson_resistor",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/lesson.sp",
+        "conditions": "1 V across 1 kΩ at nominal",
+        "tolerance": "1 pA absolute"
+      },
+      {
+        "master": "lesson_nmos",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/native.sp",
+        "conditions": "1.5 V loaded inverter, input 1.5 V, 1 kOhm to supply, W=L=1 um, 27 C",
+        "tolerance": "1 uV absolute output voltage"
+      },
+      {
+        "master": "lesson_pmos",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/native.sp",
+        "conditions": "1.5 V loaded inverter, input 0 V, 1 kOhm to ground, W=L=1 um, 27 C",
+        "tolerance": "1 uV absolute output voltage"
+      },
+      {
+        "master": "lesson_capacitor",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/native.sp",
+        "conditions": "1 V AC at 1 MHz, 1 pF, 27 C",
+        "tolerance": "1 pA absolute imaginary current"
+      }
+    ]
+  },
+  "qualifiedScope": {
+    "devices": [
+      "lesson_resistor",
+      "lesson_nmos",
+      "lesson_pmos",
+      "lesson_capacitor"
+    ],
+    "sections": [
+      "nominal"
+    ],
+    "analyses": [
+      "op",
+      "ac"
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 This repository publishes the redistributable open process packages used by [Analog Canvas](https://github.com/cascode-ai/analog-canvas). Each release pins upstream assets, the electrical interface, Profiles and the independent references used to qualify the package.
 
-Original repository material is available under [AGPL-3.0-only](LICENSE.md). Each package includes upstream terms and a separate `licenses/CANVAS.md` attribution.
+Original repository material is available under [AGPL-3.0-only](LICENSE.md). Published processes include upstream terms and a separate `licenses/CANVAS.md` attribution. See the [teaching package notice](examples/lesson/licenses/NOTICE) for its inputs.
 
 ## Ownership
 
@@ -21,15 +21,73 @@ Each process has its own version in `versions.json`. GitHub Releases pair the ex
 
 ## Contribute
 
-1. Check out the Canvas commit in `sdk.json` and install its frozen dependencies. The Canvas CLI supplies the shared schema and validator.
-2. Add a device to the process declaration or scaffold a new compatible process with `node scripts/pdk-authoring.mjs create <package-directory> <process-id>` from Canvas. Replace the synthetic example with licensed, pinned upstream data.
-3. Run `pnpm --filter @icm/netlist... build`, then `node scripts/pdk-authoring.mjs inventory <package-directory>`. Review every newly claimed master, its ordered pins, native defaults, model dependencies and sections. Inventory includes scoped declarations and size bins. Review unresolved names before making a measurement claim.
-4. Add an independent native fixture and its expected numerical values. Maintain the Profile and record method, engine, sections, dimensions, biases, units and tolerances. Requalify the dependency closure when shared models or the simulator change.
-5. After verifying the references, run `node scripts/pdk-authoring.mjs seal <package-directory>` to record additions to the interface fingerprints and refresh the reference digest. Compatible releases preserve previous electrical interfaces.
-6. Run `node scripts/pdk-authoring.mjs candidate <PDK-checkout> <Canvas-checkout>` in a disposable Canvas checkout. It installs local candidate archives through the same digest-checked path as published releases and writes the build-only candidate lock. Generate the catalogue with `pnpm pdk:generate`. Use the qualification workflow's browser tests for full or process-focused coverage. For a fixture in `qualification/fixtures/process-references`, use one `<process-id>.json` array per process. An expected probe reads an operating-point value by default. Add `ac` with `frequencyHz` and `component` (`real` or `imag`) for a complex sample, as in the [resistor and capacitor examples](processes/gf180mcu/qualification/fixtures/process-references/gf180mcu.json). Set `ANALOG_CANVAS_PDK_PROCESS` to the process ID or `ANALOG_CANVAS_PDK_DEVICE` to its master and run `pnpm test:local process-reference.test.ts`.
-7. Bump each affected release in `versions.json`. Publish the qualified archive and its checksum together under `<process>-v<version>`. Reference the qualification run in the release notes. Update the Canvas lock using the verified public archive.
+Start with [your first process device](examples/README.md) for setup,
+independent measurement, local installation and rollback. Use
+[Issues](https://github.com/cascode-ai/analog-canvas-pdks/issues) for support
+or to adopt a device family. Include the process, master, SDK SHA, public
+reproducer and expected result. Keep restricted material out of issues,
+archives and logs.
 
-Verify redistribution terms for model cards, compiled modules and supporting files before submission. Preserve original bytes and notices. Document upstream revisions and local section adapters beside each package. Restrict this public repository to redistributable process assets and synthetic reference designs.
+### First contribution checklist
+
+- [ ] Agree scope and a reviewer on the issue. Record authors, upstream
+      revision, redistribution terms and notices for every input. Preserve
+      original bytes. Explain local adapters and disclose Agent assistance
+      and what you verified yourself.
+- [ ] Inspect ordered pins, native defaults, sections, scoped models, bins
+      and unresolved names with `inventory`. Give each master a unique
+      drawing. Follow the [process contract](https://github.com/cascode-ai/analog-canvas/blob/main/docs/specs/process-packages.md)
+      for omitted parameters and saved interfaces.
+- [ ] Prepare an independent native fixture. Record model, engine, startup,
+      corner, temperature, dimensions, bias, analysis, probes, values, units
+      and tolerances. Include native decks and expected inputs in the
+      Profile references and manifest evidence. Seal only after checking
+      those inputs.
+- [ ] Bump the affected process in `versions.json`. In a disposable SDK
+      run the commands below. Attach the archive digest, reviewed call,
+      native and Canvas results, failures and reproduction steps to the PR.
+
+From the pinned Canvas checkout with frozen dependencies, use the paths
+from the lesson. First build once with the unchanged packages to bootstrap
+`inventory`. Repeat after adding and sealing a device.
+
+```sh
+node scripts/pdk-authoring.mjs candidate ../pdks .
+pnpm pdk:generate
+pnpm --filter @icm/netlist... --if-present build
+node scripts/pdk-authoring.mjs inventory ../pdks/processes/gf180mcu
+```
+
+Run `node scripts/pdk-authoring.mjs seal <package-directory>` for compatible
+additions. For [process reference cases](processes/gf180mcu/qualification/fixtures/process-references/gf180mcu.json),
+use one `<process-id>.json` array. Probes default to OP. For AC specify
+`ac.frequencyHz` and `ac.component` (`real` or `imag`). Set
+`ANALOG_CANVAS_PDK_PROCESS` or `ANALOG_CANVAS_PDK_DEVICE` and run
+`pnpm exec vitest run process-reference.test.ts`. Use the
+[qualification workflow](.github/workflows/qualification.yml) for full coverage.
+
+### Review, adoption and publication
+
+1. **Contributors** own the proposed change and reproducer. Recheck saved
+   Projects, exported target and node order as well as numbers. Requalify
+   every dependent device and section after a shared model, startup,
+   simulator or SDK change. Include unchanged controls. Keep unsupported
+   cases explicit.
+2. **Reviewers** replay independently and record accept, hold or rollback
+   with reasons. Preserve binding IDs and fingerprints on compatible
+   upgrades. Hold breaking changes for a reviewed migration and saved
+   Project regression. Never discard old fingerprints to pass a check.
+3. **Maintainers** resolve discrepancies on the issue, confirm redistribution
+   and scope, and require passing checks before merge. To adopt an area,
+   name a lead and backup, complete the [handover](examples/README.md#hand-over-and-recover)
+   and record maintainer acceptance and support coverage on the issue.
+   Co-review does not grant publishing rights.
+4. **Publishers** verify the tagged source commit, qualification run, archive,
+   SHA-256 and notices. Use a fresh `<process>-v<version>` release with both
+   files and a link to the run. Never replace a published archive. Recheck
+   public downloads before proposing a separate Canvas lock update. On a
+   regression restore the previous verified lock, sync, regenerate, rebuild
+   and replay affected evidence before promotion.
 
 ## Replay native GF180MCU references
 
