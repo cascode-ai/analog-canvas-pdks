@@ -1,0 +1,11 @@
+* IHP MOS drain current
+.lib "models.lib" nominal
+VD d 0 1
+VG g 0 0.7
+XN d g 0 0 sg13_lv_nmos w=1u l=130n
+.control
+op
+print i(vd)
+write out.raw
+.endc
+.end

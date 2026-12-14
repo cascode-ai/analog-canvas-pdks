@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Model decks, native reference inputs and notices are pinned byte for byte.
+/processes/**/models/** -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+/processes/**/cells/** -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+/processes/**/qualification/** -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+/processes/**/licenses/** -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
