@@ -1,0 +1,17 @@
+[
+  {
+    "master": "sky130_fd_pr__res_generic_po",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d 0 sky130_fd_pr__res_generic_po w=1 l=10",
+    "stimulus": "Vd d 0 0.1\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -0.000195850622406639,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  }
+]
