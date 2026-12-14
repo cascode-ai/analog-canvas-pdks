@@ -13,5 +13,1235 @@
         "relativeTolerance": 1e-05
       }
     ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_03v3_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt w=1 l=0.5 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.8\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -5.6582616024921945e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_05v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt w=1 l=0.9 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.8\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -2.0247827191846417e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 w=5 l=0.7 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.8\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -3.4964988574504645e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 w=5 l=0.66 m=1",
+    "stimulus": "Vd d 0 -0.1\nVg g 0 -1.8\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": 1.4923713694529683e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.8\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -0.00011277665687390536,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.8\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -0.00013497755408086983,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_zvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.8\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -0.00010032429703120041,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1",
+    "stimulus": "Vd d 0 -0.1\nVg g 0 -1.8\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": 7.531256917760754e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_03v3_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ff",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt w=2 l=0.5 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 85\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -9.088595965346365e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_05v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ff",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt w=2 l=0.9 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 85\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -3.0802775085344344e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ff",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 w=20 l=0.7 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 85\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -0.00012378190849233578,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ff",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 w=20 l=0.66 m=1",
+    "stimulus": "Vd d 0 -0.1\nVg g 0 -1.5\n.temp 85\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": 4.394920372075237e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ff",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 85\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -8.633836811756497e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ff",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 85\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -0.00011026462207534149,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_zvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ff",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 85\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -7.729962777670081e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ff",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1",
+    "stimulus": "Vd d 0 -0.1\nVg g 0 -1.5\n.temp 85\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": 6.465369016118708e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_03v3_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ss",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt w=1 l=0.5 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -4.6662418541296505e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_05v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ss",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt w=1 l=0.9 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -1.610679424771653e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ss",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 w=5 l=0.7 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -2.3012220052889114e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ss",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 w=5 l=0.66 m=1",
+    "stimulus": "Vd d 0 -0.1\nVg g 0 -1.5\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": 6.538319817282009e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ss",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -8.24289120773863e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ss",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -0.00011273797117108137,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_zvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ss",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1",
+    "stimulus": "Vd d 0 0.1\nVg g 0 1.5\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": -8.421660105331288e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "ss",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1",
+    "stimulus": "Vd d 0 -0.1\nVg g 0 -1.5\n.temp 27\n.control\nop\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "value": 4.203198635678002e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_03v3_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt w=1 l=0.5 m=1",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0005314123165984144,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -5.0914351374909716e-09,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_03v3_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt w=1 l=0.5 m=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0005720082031146313,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -5.407412651021545e-09,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_03v3_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt w=1 l=0.5 m=1 ad=2 as=2 pd=2 ps=2 nrd=2 nrs=2",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0002649704038463944,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -1.0010511336407252e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_05v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt w=1 l=0.9 m=1",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00019258875412842165,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -7.65072105285074e-09,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_05v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt w=1 l=0.9 m=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00019801988455987667,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -7.788248344423462e-09,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_05v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt w=1 l=0.9 m=1 ad=2 as=2 pd=2 ps=2 nrd=2 nrs=2",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00014060976869716536,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -1.448024359321341e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 w=5 l=0.7 m=1",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00034046332938623806,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -1.290707802450071e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 w=5 l=0.7 m=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0003459937531023024,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -1.5699500515389943e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 w=5 l=0.7 m=1 ad=2 as=2 pd=2 ps=2 nrd=2 nrs=2",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00015487484356380902,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -1.7634863827796996e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 w=5 l=0.66 m=1",
+    "stimulus": "Vd d 0 -0.1 AC 1\nVg g 0 -1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0001424245341294228,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -1.6468522202990416e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 w=5 l=0.66 m=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0",
+    "stimulus": "Vd d 0 -0.1 AC 1\nVg g 0 -1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0001463217301276662,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -2.0493240652301516e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_g5v0d16v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 w=5 l=0.66 m=1 ad=2 as=2 pd=2 ps=2 nrd=2 nrs=2",
+    "stimulus": "Vd d 0 -0.1 AC 1\nVg g 0 -1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -6.894241355375678e-05,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -2.1163410722671842e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0011012353760686106,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -5.790522622295431e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.001130805866684854,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -5.116685882618201e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1 ad=2 as=2 pd=2 ps=2 nrd=2 nrs=2",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00022258579017720164,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -2.0894533765218458e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0013027723451328446,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -6.511401864381821e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.001342419926689496,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -7.419026246432773e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_nvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1 ad=2 as=2 pd=2 ps=2 nrd=2 nrs=2",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00023038040265427502,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -2.1700620042318902e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_zvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.000990345549483042,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -1.28062120191358e-06,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_zvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0010142560822215328,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -6.75916796837162e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__nfet_20v0_zvt",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1 ad=2 as=2 pd=2 ps=2 nrd=2 nrs=2",
+    "stimulus": "Vd d 0 0.1 AC 1\nVg g 0 1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00021699788232274093,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -8.705700125322002e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1",
+    "stimulus": "Vd d 0 -0.1 AC 1\nVg g 0 -1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0007283722400251227,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -9.868407678566019e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0",
+    "stimulus": "Vd d 0 -0.1 AC 1\nVg g 0 -1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.0007664302948150392,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -1.53598631903462e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__pfet_20v0",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1 ad=2 as=2 pd=2 ps=2 nrd=2 nrs=2",
+    "stimulus": "Vd d 0 -0.1 AC 1\nVg g 0 -1.8\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.00010786972699230969,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": -2.030992996131836e-08,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__ind_03_90",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d 0 ct 0 sky130_fd_pr__ind_03_90",
+    "stimulus": "Vd d 0 0.1 AC 1\n.temp 27\n.control\nac lin 1 1000000 1000000\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.4858981712943802,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": 0.002255976900580176,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__ind_03_90",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d 0 ct 0 sky130_fd_pr__ind_03_90",
+    "stimulus": "Vd d 0 0.1 AC 1\n.temp 27\n.control\nac lin 1 100000000 100000000\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 100000000.0,
+          "component": "real"
+        },
+        "value": -0.3997144378660096,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 100000000.0,
+          "component": "imag"
+        },
+        "value": 0.18557657889180149,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__ind_05_125",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d 0 ct 0 sky130_fd_pr__ind_05_125",
+    "stimulus": "Vd d 0 0.1 AC 1\n.temp 27\n.control\nac lin 1 1000000 1000000\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.28173992650648927,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": 0.0028851531650465672,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__ind_05_125",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d 0 ct 0 sky130_fd_pr__ind_05_125",
+    "stimulus": "Vd d 0 0.1 AC 1\n.temp 27\n.control\nac lin 1 100000000 100000000\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 100000000.0,
+          "component": "real"
+        },
+        "value": -0.13750645165660558,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 100000000.0,
+          "component": "imag"
+        },
+        "value": 0.1406435206877505,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__ind_05_220",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d 0 ct 0 sky130_fd_pr__ind_05_220",
+    "stimulus": "Vd d 0 0.1 AC 1\n.temp 27\n.control\nac lin 1 1000000 1000000\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "real"
+        },
+        "value": -0.24160783248929363,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 1000000.0,
+          "component": "imag"
+        },
+        "value": 0.0036365769633688507,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "sky130_fd_pr__ind_05_220",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "section": "tt",
+    "circuit": "Xdut d 0 ct 0 sky130_fd_pr__ind_05_220",
+    "stimulus": "Vd d 0 0.1 AC 1\n.temp 27\n.control\nac lin 1 100000000 100000000\nwrite out.raw i(vd)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 100000000.0,
+          "component": "real"
+        },
+        "value": -0.07399620332085988,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(vd)",
+        "ac": {
+          "frequencyHz": 100000000.0,
+          "component": "imag"
+        },
+        "value": 0.11113902507999462,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
   }
 ]

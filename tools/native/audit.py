@@ -11,8 +11,6 @@ BLOCKERS = {
     "sg13_hv_svaricap": "Host MOSVAR runs. No browser mosvar.osdi or startup registration.",
     "sky130_fd_pr__cap_var_lvt": "Missing continuous wrapper and cnwvc_dld.",
 }
-for suffix in ("ind_03_90", "ind_05_125", "ind_05_220"):
-    BLOCKERS["sky130_fd_pr__" + suffix] = "Standalone upstream AC only. No continuous wrapper."
 for suffix in ("special_nfet_01v8", "special_pfet_01v8_hvt"):
     BLOCKERS["sky130_fd_pr__" + suffix] = "Missing continuous wrapper and per-device __toxe_mult."
 

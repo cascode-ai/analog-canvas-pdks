@@ -2,12 +2,12 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
+import { reviewedExternalDefinitionBinding } from "@icm/devices";
 import { createSimulationFolder } from "@icm/model";
 import { prepareFolderExecutionInput } from "@icm/simulation-service";
 import { createBrowserNgspiceExecutor } from "./browser-ngspice-executor";
-import { BROWSER_NGSPICE_PROFILE as sky } from "./browser-ngspice-environment";
-import { inProcessWorker, rawInput } from "./browser-ngspice.test-support";
-import { importCircuit, exported } from "./gf180mcu.test-support";
+import { inProcessWorker } from "./browser-ngspice.test-support";
+import { importCircuit } from "./gf180mcu.test-support";
 
 interface Experiment {
   id: string;
@@ -18,7 +18,6 @@ interface Experiment {
   temperature: number;
   analysis: string;
   probe: string;
-  exportOnly: boolean;
   master: string;
 }
 
@@ -62,46 +61,9 @@ for (const row of experiments) {
           ? undefined
           : { environment: { corner: row.section } },
       );
-      let input;
-      let call;
-      if (row.exportOnly) {
-        // The released Profile refuses these devices. Exercise structural
-        // export and the actual Worker separately, preserving that refusal.
-        if (prepared.ok)
-          throw Error("Revisit the Profile scope for " + row.master);
-        expect(prepared.error.diagnostics).toContainEqual(
-          expect.objectContaining({
-            code: "MODEL_SOURCE_PROFILE_CONFLICT",
-            message: expect.stringContaining(row.master),
-          }),
-        );
-        call = exported(project)
-          .split("\n")
-          .filter((s) => /^X/i.test(s))
-          .join("\n");
-        input = {
-          ...rawInput(
-            [
-              "Replay",
-              '.lib "models.lib" ' + row.section,
-              "Vreturn VSS 0 0",
-              call,
-              stimulus,
-            ].join("\n"),
-          ),
-          dependencies: [
-            {
-              id: sky.models.id,
-              sha256: sky.models.contentSha256,
-              mountPath: "models.lib",
-            },
-          ],
-        };
-      } else {
-        if (!prepared.ok) throw Error(JSON.stringify(prepared.error));
-        input = prepared.input;
-        call = input.netlist;
-      }
+      if (!prepared.ok) throw Error(JSON.stringify(prepared.error));
+      const input = prepared.input;
+      const call = input.netlist;
       const { result } = await executor.execute(input, crypto.randomUUID());
       expect(result.outcome, result.log).toEqual({ status: "completed" });
       const evidence: Record<string, unknown> = {
@@ -109,9 +71,15 @@ for (const row of experiments) {
         analysis: result.data!.analyses[0],
         environment: result.metadata.environment,
         input: row,
-        path: prepared.ok ? "prepared" : "export-only",
+        path: "prepared",
         log: result.log,
       };
+      const dut = project.documents.flatMap(d=>d.instances).find(i=>i.id.toLowerCase()==="xdut");
+      const target = dut?.netlist?.binding;
+      if (dut && target?.kind === "external-subcircuit") {
+        const definition=project.externalSubcircuitDefinitions.find(d=>d.id===target.definitionId);
+        evidence.binding=reviewedExternalDefinitionBinding(definition,dut.symbolId)?.id;
+      }
       if (row.master === "ntap1") {
         const swapped = call.replace(/\bntap1\b/i, "ptap1");
         expect(swapped).not.toEqual(call);

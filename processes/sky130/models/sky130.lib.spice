@@ -60,6 +60,10 @@
 * Include the model files
 .include models_global.spice
 .include models_fet.spice
+* Canvas addition: Apache-2.0 inductor wrappers from cells/
+.include sky130_fd_pr__ind_03_90.model.spice
+.include sky130_fd_pr__ind_05_125.model.spice
+.include sky130_fd_pr__ind_05_220.model.spice
 .include models_bjt.spice
 .include models_diodes.spice
 .include models_resistors.spice
@@ -81,6 +85,10 @@
 * Include the model files
 .include models_global.spice
 .include models_fet.spice
+* Canvas addition: Apache-2.0 inductor wrappers from cells/
+.include sky130_fd_pr__ind_03_90.model.spice
+.include sky130_fd_pr__ind_05_125.model.spice
+.include sky130_fd_pr__ind_05_220.model.spice
 .include models_bjt.spice
 .include models_diodes.spice
 .include models_resistors.spice
@@ -102,6 +110,10 @@
 * Include the model files
 .include models_global.spice
 .include models_fet.spice
+* Canvas addition: Apache-2.0 inductor wrappers from cells/
+.include sky130_fd_pr__ind_03_90.model.spice
+.include sky130_fd_pr__ind_05_125.model.spice
+.include sky130_fd_pr__ind_05_220.model.spice
 .include models_bjt.spice
 .include models_diodes.spice
 .include models_resistors.spice
@@ -123,6 +135,10 @@
 * Include the model files
 .include models_global.spice
 .include models_fet.spice
+* Canvas addition: Apache-2.0 inductor wrappers from cells/
+.include sky130_fd_pr__ind_03_90.model.spice
+.include sky130_fd_pr__ind_05_125.model.spice
+.include sky130_fd_pr__ind_05_220.model.spice
 .include models_bjt.spice
 .include models_diodes.spice
 .include models_resistors.spice
@@ -144,6 +160,10 @@
 * Include the model files
 .include models_global.spice
 .include models_fet.spice
+* Canvas addition: Apache-2.0 inductor wrappers from cells/
+.include sky130_fd_pr__ind_03_90.model.spice
+.include sky130_fd_pr__ind_05_125.model.spice
+.include sky130_fd_pr__ind_05_220.model.spice
 .include models_bjt.spice
 .include models_diodes.spice
 .include models_resistors.spice

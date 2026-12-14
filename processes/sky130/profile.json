@@ -14,9 +14,6 @@
     "availability": {
       "missingWrappers": [
         "sky130_fd_pr__cap_var_lvt",
-        "sky130_fd_pr__ind_03_90",
-        "sky130_fd_pr__ind_05_125",
-        "sky130_fd_pr__ind_05_220",
         "sky130_fd_pr__special_nfet_01v8",
         "sky130_fd_pr__special_pfet_01v8_hvt"
       ]
@@ -46,6 +43,250 @@
   },
   "browser": {
     "references": [
+      {
+        "master": "sky130_fd_pr__ind_05_220",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, A at 0.1 V DC, 1 V AC at 1 and 100 MHz. CT open, B and SUB grounded.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__ind_05_125",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, A at 0.1 V DC, 1 V AC at 1 and 100 MHz. CT open, B and SUB grounded.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__ind_03_90",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, A at 0.1 V DC, 1 V AC at 1 and 100 MHz. CT open, B and SUB grounded.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__pfet_20v0",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "tt",
+          "ff",
+          "ss"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "TT and SS at 27 °C, FF at 85 °C. Signed drain current at |Vds|=0.1 V, |Vgs|=1.8 V (TT) or 1.5 V (FF, SS).",
+        "tolerance": "1 pA plus 10 ppm against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_20v0_zvt",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "tt",
+          "ff",
+          "ss"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "TT and SS at 27 °C, FF at 85 °C. Signed drain current at |Vds|=0.1 V, |Vgs|=1.8 V (TT) or 1.5 V (FF, SS).",
+        "tolerance": "1 pA plus 10 ppm against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_20v0_nvt",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "tt",
+          "ff",
+          "ss"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "TT and SS at 27 °C, FF at 85 °C. Signed drain current at |Vds|=0.1 V, |Vgs|=1.8 V (TT) or 1.5 V (FF, SS).",
+        "tolerance": "1 pA plus 10 ppm against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_20v0",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "tt",
+          "ff",
+          "ss"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "TT and SS at 27 °C, FF at 85 °C. Signed drain current at |Vds|=0.1 V, |Vgs|=1.8 V (TT) or 1.5 V (FF, SS).",
+        "tolerance": "1 pA plus 10 ppm against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__pfet_g5v0d16v0",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "tt",
+          "ff",
+          "ss"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "TT and SS at 27 °C, FF at 85 °C. Signed drain current at |Vds|=0.1 V, |Vgs|=1.8 V (TT) or 1.5 V (FF, SS).",
+        "tolerance": "1 pA plus 10 ppm against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_g5v0d16v0",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "tt",
+          "ff",
+          "ss"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "TT and SS at 27 °C, FF at 85 °C. Signed drain current at |Vds|=0.1 V, |Vgs|=1.8 V (TT) or 1.5 V (FF, SS).",
+        "tolerance": "1 pA plus 10 ppm against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_05v0_nvt",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "tt",
+          "ff",
+          "ss"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "TT and SS at 27 °C, FF at 85 °C. Signed drain current at |Vds|=0.1 V, |Vgs|=1.8 V (TT) or 1.5 V (FF, SS).",
+        "tolerance": "1 pA plus 10 ppm against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_03v3_nvt",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "tt",
+          "ff",
+          "ss"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "TT and SS at 27 °C, FF at 85 °C. Signed drain current at |Vds|=0.1 V, |Vgs|=1.8 V (TT) or 1.5 V (FF, SS).",
+        "tolerance": "1 pA plus 10 ppm against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__pfet_20v0",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, |Vds|=0.1 V, |Vgs|=1.8 V. AC 1 V at 1 MHz with AD/AS/PD/PS/NRD/NRS omitted, zero or 2.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_20v0_zvt",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, |Vds|=0.1 V, |Vgs|=1.8 V. AC 1 V at 1 MHz with AD/AS/PD/PS/NRD/NRS omitted, zero or 2.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_20v0_nvt",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, |Vds|=0.1 V, |Vgs|=1.8 V. AC 1 V at 1 MHz with AD/AS/PD/PS/NRD/NRS omitted, zero or 2.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_20v0",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, |Vds|=0.1 V, |Vgs|=1.8 V. AC 1 V at 1 MHz with AD/AS/PD/PS/NRD/NRS omitted, zero or 2.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__pfet_g5v0d16v0",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, |Vds|=0.1 V, |Vgs|=1.8 V. AC 1 V at 1 MHz with AD/AS/PD/PS/NRD/NRS omitted, zero or 2.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_g5v0d16v0",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, |Vds|=0.1 V, |Vgs|=1.8 V. AC 1 V at 1 MHz with AD/AS/PD/PS/NRD/NRS omitted, zero or 2.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_05v0_nvt",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, |Vds|=0.1 V, |Vgs|=1.8 V. AC 1 V at 1 MHz with AD/AS/PD/PS/NRD/NRS omitted, zero or 2.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
+      {
+        "master": "sky130_fd_pr__nfet_03v3_nvt",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "tt"
+        ],
+        "fixture": "fixtures/process-references/sky130.json",
+        "conditions": "27 °C, |Vds|=0.1 V, |Vgs|=1.8 V. AC 1 V at 1 MHz with AD/AS/PD/PS/NRD/NRS omitted, zero or 2.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46."
+      },
       {
         "master": "sky130_fd_pr__res_generic_po",
         "analyses": [
@@ -233,11 +474,22 @@
     },
     "models": {
       "root": "/opt/sky130/continuous",
-      "contentSha256": "dd557ad582948cf7d47b689dbd5e7311f8c1b796ac83ffebf5cc849576de0880"
+      "contentSha256": "b7bee71b600bc976e6079dac29562c4d29858c4b348181767b687fbe1ee00ea8"
     }
   },
   "qualifiedScope": {
     "devices": [
+      "sky130_fd_pr__ind_05_220",
+      "sky130_fd_pr__ind_05_125",
+      "sky130_fd_pr__ind_03_90",
+      "sky130_fd_pr__pfet_20v0",
+      "sky130_fd_pr__nfet_20v0_zvt",
+      "sky130_fd_pr__nfet_20v0_nvt",
+      "sky130_fd_pr__nfet_20v0",
+      "sky130_fd_pr__pfet_g5v0d16v0",
+      "sky130_fd_pr__nfet_g5v0d16v0",
+      "sky130_fd_pr__nfet_05v0_nvt",
+      "sky130_fd_pr__nfet_03v3_nvt",
       "sky130_fd_pr__res_generic_po",
       "sky130_fd_pr__nfet_01v8",
       "sky130_fd_pr__pfet_01v8",

@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cases import FIXED, SIZED, SKY, cases
+from cases import FIXED, SKY, cases
 from replay import PROCESSES, ROOT, read
 
 
@@ -43,10 +43,9 @@ def browser(output, sdk):
     for row in cases():
         row["profileId"] = read(PROCESSES / row["process"] / "profile.json")["id"]
         name = row["master"].removeprefix(SKY)
-        row["exportOnly"] = name in SIZED or name in FIXED
         row["source"] = row["circuit"]
         if name in FIXED:
-            row["source"] = f"Xdut d g 0 0 {row['master']} m=1"
+            row["source"] = row["circuit"].replace(FIXED[name] + " ", "")
         rows.append(row)
     output.mkdir(parents=True, exist_ok=True)
     receipt = output / "sdk.json"

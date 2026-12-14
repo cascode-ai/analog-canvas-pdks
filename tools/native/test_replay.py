@@ -38,6 +38,16 @@ def rejection_tests(source):
         reject("native", lambda d: d["modules"].clear(), "missing host modules")
         reject("native", lambda d: d["models"]["sky130"].clear(), "stale models")
         reject("ntap1-base", lambda d: d.update(call=d["negative"]["call"]), "wrong call")
+        for suffix in ("03_90", "05_125", "05_220"):
+            name = "sky130_fd_pr__ind_" + suffix + "-1000000"
+            reject(name, lambda d: d.update(call=d["call"].replace("ct 0", "0 ct")), "wrong call")
+            reject(name, lambda d: d["analysis"].update(frequencyHz=[1e8]), "inductor frequency")
+        reject("sky130_fd_pr__ind_03_90-1000000",
+               lambda d: d.update(binding="sky130-ind-03-90-two-pin"), "wrong binding")
+        reject("sky130_fd_pr__nfet_20v0-base",
+               lambda d: d.update(call=d["call"].replace("29.41", "30")), "wrong call")
+        reject("sky130_fd_pr__nfet_03v3_nvt-zero",
+               lambda d: d.update(call=d["call"].replace(" ad=0", "")), "wrong call")
         doubled = json.loads((directory / "ota-1.json").read_bytes())
         reject("ota-2", lambda d: d.update(analysis=doubled["analysis"]), "OTA recovery")
 

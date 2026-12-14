@@ -7,8 +7,11 @@ import sys
 from pathlib import Path
 
 from audit import PILOT, inventory
-from cases import cases
+from cases import FIXED, SIZED, SKY, cases
 from replay import PROCESSES, ROOT, deck_for, model_hashes, read
+
+
+CHANNELS = {SKY + name for name in (*FIXED, *SIZED)}
 
 
 def require(condition, reason):
@@ -16,7 +19,7 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def calls(text, exported=False):
+def calls(text):
     # These scalar fixtures have no continuations or expressions. Keep all
     # positional tokens in order and preserve every explicit argument.
     result = []
@@ -25,8 +28,6 @@ def calls(text, exported=False):
         if not fields or fields[0].startswith("*"):
             continue
         pins = [f for f in fields if "=" not in f]
-        if exported:
-            pins = ["0" if f == "vss" else f for f in pins]
         result.append(pins + sorted(f for f in fields if "=" in f))
     return sorted(result)
 
@@ -61,6 +62,11 @@ def metrics(row, points):
     require(len(points) == 1, "wrong number of samples")
     if row["analysis"].startswith("ac"):
         hz, real, imag = points[0]
+        if row["master"].startswith("sky130_fd_pr__ind_"):
+            require(hz == int(row["variant"]), "inductor frequency")
+            impedance = -1 / complex(real, imag)
+            return dict(real=real, imag=imag, resistanceOhm=impedance.real,
+                        reactanceOhm=impedance.imag, inductanceH=impedance.imag / (2 * math.pi * hz))
         require(hz == (1000 if row["id"] == "common-source" else 1e6), "AC frequency")
         return {"real": real, "imag": imag}
     return {"op": points[0][1]}
@@ -84,6 +90,9 @@ def comparison(reference, observed, row):
         actual = observed[name]
         if name == "gainDbAt1kHz":
             limit = 0.1
+        elif name in ("reactanceOhm", "resistanceOhm", "inductanceH"):
+            floor = 1e-18 if name == "inductanceH" else 1e-9
+            limit = floor + row["relative"] * abs(expected)
         elif name in ("unityHz", "frequencyHz"):
             limit = abs(expected) * 0.01
         else:
@@ -147,6 +156,37 @@ def verify_environment(row, env, pin):
     )
 
 
+def verify_references(observations):
+    fixtures = read(PROCESSES / "sky130/qualification/fixtures/process-references/sky130.json")
+    pending = {(r["master"], r["section"], r["circuit"], r["stimulus"]): r for r in fixtures}
+    require(len(pending) == len(fixtures), "duplicate packaged reference")
+    for item in observations.values():
+        row = item["inputs"]
+        if row["process"] != "sky130" or not (
+            row["id"] == "sky130_fd_pr__res_generic_po-base"
+            or row["master"].startswith("sky130_fd_pr__ind_")
+            or row["master"] in CHANNELS
+        ):
+            continue
+        stimulus = (row["stimulus"] + f'\n.temp {row["temperature"]}\n.control\n'
+                    + row["analysis"] + "\nwrite out.raw i(vd)\n.endc")
+        key = row["master"], row["section"], row["circuit"], stimulus
+        fixture = pending.pop(key, None)
+        require(fixture and fixture["profileId"] == row["profileId"], "missing fixture " + row["id"])
+        ac = row["analysis"].startswith("ac")
+        parts = ["real", "imag"] if ac else ["op"]
+        for part, point in zip(parts, fixture["expected"], strict=True):
+            frequency = int(row["variant"]) if "__ind_" in row["master"] else 1000000
+            require(point.get("ac") == (dict(frequencyHz=frequency, component=part) if ac else None)
+                    and point["probe"] == row["probe"]
+                    and point["absoluteTolerance"] == row["absolute"]
+                    and point["relativeTolerance"] == row["relative"]
+                    and abs(point["value"] - item["comparison"][part]["native"])
+                    <= row["absolute"] + abs(point["value"]) * row["relative"],
+                    "stale fixture " + row["id"])
+    require(not pending, "unmeasured packaged reference")
+
+
 def compare(directory):
     (directory / "comparison.json").unlink(missing_ok=True)
     sdk = read(directory / "sdk.json")
@@ -170,6 +210,11 @@ def compare(directory):
             native["models"][process] == model_hashes(root),
             "stale models " + process,
         )
+    selectable = {
+        d["masterName"]: d["id"]
+        for d in read(PROCESSES / "sky130/devices.json")["devices"]
+        if not d.get("legacy")
+    }
     observations = {}
     environments = {}
     for row in cases():
@@ -177,8 +222,11 @@ def compare(directory):
         source = native["cases"][name]
         actual = read(directory / (name + ".json"))
         inputs = actual["input"]
+        master = row["master"]
+        if master in CHANNELS or master.startswith(SKY + "ind_"):
+            require(actual.get("binding") == selectable[master], "wrong binding " + name)
         require(
-            actual["path"] == ("export-only" if inputs["exportOnly"] else "prepared"),
+            actual["path"] == "prepared",
             "wrong replay path",
         )
         require(all(inputs[k] == v for k, v in row.items()), "stale browser " + name)
@@ -186,7 +234,7 @@ def compare(directory):
         verify_environment(inputs, actual["environment"], pins[row["process"]])
         environments[row["process"]] = actual["environment"]
         require(
-            calls(actual["call"], inputs["exportOnly"]) == calls(row["circuit"]),
+            calls(actual["call"]) == calls(row["circuit"]),
             "wrong call " + name + " " + actual["call"],
         )
         reference = metrics(row, source["data"])
@@ -194,6 +242,7 @@ def compare(directory):
         check = comparison(reference, observed, row)
         observations[name] = dict(
             inputs=inputs,
+            observedBinding=actual.get("binding"),
             call=actual["call"],
             path=actual["path"],
             comparison=check,
@@ -209,7 +258,8 @@ def compare(directory):
     gaps = {
         name
         for name, item in observations.items()
-        if item["path"] == "export-only" or "res_generic_po" in name
+        if item["inputs"]["master"] in CHANNELS | {SKY + "res_generic_po"}
+        and item["inputs"]["variant"] in ("base", "ss", "ff")
     }
     require(gaps == set(stored["currentA"]), "incomplete SKY130 reference")
     for name, value in stored["currentA"].items():
@@ -218,16 +268,7 @@ def compare(directory):
         require(
             abs(op["native"] - value) <= 1e-12 + abs(value) * 1e-5, "native reference drift " + name
         )
-    (poly,) = read(PROCESSES / "sky130/qualification/fixtures/process-references/sky130.json")
-    (point,) = poly["expected"]
-    base = observations[poly["master"] + "-base"]
-    require(
-        poly["section"] == base["inputs"]["section"]
-        and calls(poly["circuit"]) == calls(base["call"])
-        and abs(point["value"] - base["comparison"]["op"]["native"])
-        <= point["absoluteTolerance"] + abs(point["value"]) * point["relativeTolerance"],
-        "stale poly reference",
-    )
+    verify_references(observations)
     report = dict(
         pilot=PILOT,
         masters=masters,
