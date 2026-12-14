@@ -1,0 +1,84 @@
+name: Qualify process packages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: pdks
+      - id: sdk
+        name: Read the Canvas contract revision
+        run: |
+          sha="$(jq -er '.canvas' pdks/sdk.json)"
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: cascode-ai/analog-canvas
+          ref: ${{ steps.sdk.outputs.sha }}
+          path: canvas
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: canvas/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: canvas/pnpm-lock.yaml
+      - name: Install Canvas tooling
+        working-directory: canvas
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check compatible electrical interfaces
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        working-directory: canvas
+        run: |
+          if git -C ../pdks cat-file -e "$BASE:versions.json" 2>/dev/null; then
+            git -C ../pdks show "$BASE:versions.json" > "$RUNNER_TEMP/versions.json"
+            jq -r 'keys[]' "$RUNNER_TEMP/versions.json" | while read -r id; do
+              jq -e --arg id "$id" 'has($id)' ../pdks/versions.json
+              git -C ../pdks show "$BASE:processes/$id/interfaces.json" > "$RUNNER_TEMP/interfaces.json"
+              node scripts/pdk-authoring.mjs compatible "$RUNNER_TEMP/interfaces.json" "../pdks/processes/$id"
+              if ! git -C ../pdks diff --quiet "$BASE" HEAD -- "processes/$id"; then
+                test "$(jq -r --arg id "$id" '.[$id]' ../pdks/versions.json)" != "$(jq -r --arg id "$id" '.[$id]' "$RUNNER_TEMP/versions.json")"
+              fi
+            done
+          fi
+      - name: Assemble and verify package archives
+        working-directory: canvas
+        run: |
+          node scripts/pdk-authoring.mjs candidate ../pdks .
+          pnpm pdk:generate
+          pnpm --filter @icm/netlist... --if-present build
+          node packages/netlist/scripts/pdk-device-coverage.mjs > output/pdk/device-coverage.json
+          cp pdk-lock.json output/pdk/
+          mkdir -p output/pdk/evidence
+      - name: Replay native reference values with Canvas
+        working-directory: canvas
+        env:
+          GF180_MOS_RESULT_DIR: output/pdk/evidence
+          GF180_BJT_OBSERVED: ${{ github.workspace }}/canvas/output/pdk/evidence/bipolar.json
+          GF180_DIODE_OBSERVED: ${{ github.workspace }}/canvas/output/pdk/evidence/diodes
+          GF180_CAP_ACCEPTANCE_OUT: ${{ github.workspace }}/canvas/output/pdk/evidence/capacitors
+          GF180_RESISTOR_EVIDENCE: ${{ github.workspace }}/canvas/output/pdk/evidence/resistors.json
+        run: |
+          pnpm exec vitest run --maxWorkers=2 apps/editor/src/features/simulation/browser-ngspice scripts/pdk-packages.test.mjs scripts/pdk-device-coverage.test.mjs
+          jq -e '(.evidence | length) == 4550' output/pdk/evidence/mos-observed.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualified-pdks-${{ github.sha }}
+          path: canvas/output/pdk
+          if-no-files-found: error

@@ -1,27 +1,44 @@
 # Analog Canvas PDKs
 
-This repository is the home for redistributable open process design kit (PDK) packages used by [Analog Canvas](https://github.com/cascode-ai/analog-canvas). Each package identifies the upstream revision, the files used by the simulator, and the numerical references that qualify those files.
+This repository publishes the redistributable open process packages used by [Analog Canvas](https://github.com/cascode-ai/analog-canvas). Each release pins upstream assets, the electrical interface, Profiles and the independent references used to qualify the package.
 
-## Repository responsibilities
+Original repository material is available under [AGPL-3.0-only](LICENSE.md). Each package includes upstream terms and a separate `licenses/CANVAS.md` attribution.
 
-| Owner | Responsibility |
+## Ownership
+
+| Repository | Responsibility |
 | --- | --- |
-| Analog Canvas PDKs | Maintain redistributable process assets, provenance, independent reference decks and expected values. Qualify and version the packages. |
-| Analog Canvas | Maintain the common device contract, editor, Project format, netlist generation, simulation runtime and integration tests. Select and verify the package versions shipped with the application. |
+| Analog Canvas PDKs | Per-process declarations, simulator assets, licenses, provenance, native references and package qualification |
+| Analog Canvas | [Process contract](https://github.com/cascode-ai/analog-canvas/blob/main/docs/specs/process-packages.md), shared symbols, editor, Project format, netlist generation, engine builds and application integration |
 
-The repository boundary describes the intended handoff. No packages have been published here yet. Analog Canvas still ships its existing assets. The placement of device definitions and simulation Profiles remains open for the migration design.
+Each process has its own version in `versions.json`. GitHub Releases pair the exact archive and its SHA-256 digest with the source commit. Canvas selects the versions it ships with its own Web, regional and offline builds.
 
-## Admission
+| Package | Runtime |
+| --- | --- |
+| [SKY130](processes/sky130) | ngspice 46 with the continuous models |
+| [IHP SG13G2](processes/sg13g2) | ngspice 46 with the pinned OSDI modules and startup |
+| [GF180MCU](processes/gf180mcu) | ngspice 46 with the core, MIM and high-voltage cards |
 
-- Include only open PDK assets with verified redistribution terms. Check the model cards, compiled modules, supporting files and reference data separately.
-- Retain the original licenses, notices and attribution. Record the upstream URL, immutable revision and file hashes. Identify any local patches or generated adapters separately from upstream sources.
-- Keep restricted foundry material, private designs, credentials and local installation paths out of this public repository, including issues, pull requests and build logs.
+## Contribute
 
-## Release contract
+1. Check out the Canvas commit in `sdk.json` and install its frozen dependencies. The Canvas CLI supplies the shared schema and validator.
+2. Add a device to the process declaration or scaffold a new compatible process with `node scripts/pdk-authoring.mjs create <package-directory> <process-id>` from Canvas. Replace the synthetic example with licensed, pinned upstream data.
+3. Run `pnpm --filter @icm/netlist... build`, then `node scripts/pdk-authoring.mjs inventory <package-directory>`. Review every newly claimed master, its ordered pins, native defaults, model dependencies and sections. Inventory includes scoped declarations and size bins. Review unresolved names before making a measurement claim.
+4. Add an independent native fixture and its expected numerical values. Maintain the Profile and record method, engine, sections, dimensions, biases, units and tolerances. Requalify the dependency closure when shared models or the simulator change.
+5. After verifying the references, run `node scripts/pdk-authoring.mjs seal <package-directory>` to record additions to the interface fingerprints and refresh the reference digest. Compatible releases preserve previous electrical interfaces.
+6. Run `node scripts/pdk-authoring.mjs candidate <PDK-checkout> <Canvas-checkout>` in a disposable Canvas checkout. It installs local candidate archives through the same digest-checked path as published releases and writes the build-only candidate lock. Generate the catalogue with `pnpm pdk:generate`. Use the qualification workflow's browser tests for full or process-focused coverage. For a fixture in `qualification/fixtures/process-references`, use one `<process-id>.json` array per process. An expected probe reads an operating-point value by default. Add `ac` with `frequencyHz` and `component` (`real` or `imag`) for a complex sample, as in the [resistor and capacitor examples](processes/gf180mcu/qualification/fixtures/process-references/gf180mcu.json). Set `ANALOG_CANVAS_PDK_PROCESS` to the process ID or `ANALOG_CANVAS_PDK_DEVICE` to its master and run `pnpm test:local process-reference.test.ts`.
+7. Bump each affected release in `versions.json`. Publish the qualified archive and its checksum together under `<process>-v<version>`. Reference the qualification run in the release notes. Update the Canvas lock using the verified public archive.
 
-- Version each process independently. Publish an immutable archive and its SHA-256 digest for each version. A changed archive requires a new version.
-- Record the device identities, supported sections, simulator build, test inputs, tolerances and independent numerical references. A model loading successfully does not qualify its electrical behavior.
-- The consuming application pins a specific version and digest. Verify the archive before building, fail on a mismatch and preserve the previous pin for rollback. A moving branch or latest release is not a reproducible input.
-- Serve verified browser assets with the application so a simulation can run without a GitHub connection once the required assets are available locally.
+Verify redistribution terms for model cards, compiled modules and supporting files before submission. Preserve original bytes and notices. Document upstream revisions and local section adapters beside each package. Restrict this public repository to redistributable process assets and synthetic reference designs.
 
-See the [Analog Canvas process package contract](https://github.com/cascode-ai/analog-canvas/blob/main/docs/specs/process-packages.md) for the device interface and validation requirements.
+## Replay native GF180MCU references
+
+Run the driver with an isolated output directory. Use native ngspice 42 for
+MOS, resistor/eFuse, capacitor, bipolar and mixed references. Use native ngspice
+46 for the direct diode comparison. The archive retains the historical native scripts
+and original fixture bytes so previously recorded digests remain verifiable.
+
+```sh
+python3 tools/gf180-native.py mos plan/gf180-mos
+python3 tools/gf180-native.py resistors plan/gf180-resistors
+```

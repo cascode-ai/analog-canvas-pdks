@@ -1,0 +1,46 @@
+[
+  {
+    "master": "rm1",
+    "profileId": "gf180mcu-ngspice46-v1",
+    "section": "res_typical",
+    "circuit": "XR p 0 rm1 r_length=10u r_width=2u",
+    "stimulus": "VBIAS p 0 0.1\n.temp 27\n.control\nop\nwrite out.raw i(vbias)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vbias)",
+        "value": -0.22075201381024592,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 3e-05
+      }
+    ]
+  },
+  {
+    "master": "cap_nmos_03v3",
+    "profileId": "gf180mcu-ngspice46-v1",
+    "section": "moscap_typical",
+    "circuit": "Xcap top bottom cap_nmos_03v3 c_width=5u c_length=5u",
+    "stimulus": "Vdrive top 0 -1.25 AC 1\nVreturn bottom 0 0.25\n.temp 27\n.control\nac lin 1 100k 100k\nwrite out.raw i(vdrive) i(vreturn)\n.endc",
+    "expected": [
+      {
+        "probe": "i(vdrive)",
+        "ac": {
+          "frequencyHz": 100000,
+          "component": "imag"
+        },
+        "value": -3.6128315533293493e-10,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 0.00003
+      },
+      {
+        "probe": "i(vreturn)",
+        "ac": {
+          "frequencyHz": 100000,
+          "component": "imag"
+        },
+        "value": 3.6128315533293493e-10,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 0.00003
+      }
+    ]
+  }
+]

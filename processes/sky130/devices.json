@@ -1,0 +1,3201 @@
+{
+  "densities": {
+    "grid": 5e-09,
+    "devices": {
+      "sky130_fd_pr__res_high_po": {
+        "kind": "resistor",
+        "sheetResistance": 317.3885,
+        "width": 3.5e-07,
+        "length": [
+          5e-07,
+          null
+        ]
+      },
+      "sky130_fd_pr__res_xhigh_po": {
+        "kind": "resistor",
+        "sheetResistance": 2000,
+        "width": 3.5e-07,
+        "length": [
+          5e-07,
+          null
+        ]
+      },
+      "sky130_fd_pr__cap_mim_m3_1": {
+        "kind": "capacitor",
+        "area": 0.002,
+        "perimeter": 1.9e-10,
+        "side": [
+          2e-06,
+          3e-05
+        ]
+      },
+      "sky130_fd_pr__cap_mim_m3_2": {
+        "kind": "capacitor",
+        "area": 0.002,
+        "perimeter": 1.9e-10,
+        "side": [
+          2e-06,
+          3e-05
+        ]
+      }
+    }
+  },
+  "devices": [
+    {
+      "id": "sky130-nfet-01v8",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_01v8",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Total width across nf fingers in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "150n",
+          "defaultValue": "150n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Drain junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Source junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Drain junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Source junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 7
+        },
+        {
+          "name": "nrd",
+          "label": "NRD",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Drain diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 8
+        },
+        {
+          "name": "nrs",
+          "label": "NRS",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Source diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 9
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          1.5000000000000002e-07,
+          2.02e-05
+        ],
+        "widthPerFinger": 4.2e-07
+      },
+      "nativeSource": "models_fet.spice",
+      "unsupportedArguments": [
+        "ng"
+      ],
+      "acceptsSpiceScalars": true
+    },
+    {
+      "id": "sky130-pfet-01v8",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__pfet_01v8",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Total width across nf fingers in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "150n",
+          "defaultValue": "150n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Drain junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Source junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Drain junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Source junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 7
+        },
+        {
+          "name": "nrd",
+          "label": "NRD",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Drain diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 8
+        },
+        {
+          "name": "nrs",
+          "label": "NRS",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Source diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 9
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          1.5000000000000002e-07,
+          2.02e-05
+        ],
+        "widthPerFinger": 4.2e-07
+      },
+      "nativeSource": "models_fet.spice",
+      "unsupportedArguments": [
+        "ng"
+      ],
+      "acceptsSpiceScalars": true
+    },
+    {
+      "id": "sky130-nfet-01v8-lvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_01v8_lvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1.65u",
+          "defaultValue": "1.65u",
+          "help": "Total width across nf fingers in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "150n",
+          "defaultValue": "150n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Drain junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Source junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Drain junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Source junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 7
+        },
+        {
+          "name": "nrd",
+          "label": "NRD",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Drain diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 8
+        },
+        {
+          "name": "nrs",
+          "label": "NRS",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Source diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 9
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          1.5000000000000002e-07,
+          2.02e-05
+        ],
+        "widthPerFinger": 4.2e-07
+      },
+      "nativeSource": "models_fet.spice",
+      "unsupportedArguments": [
+        "ng"
+      ],
+      "acceptsSpiceScalars": true
+    },
+    {
+      "id": "sky130-pfet-01v8-lvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__pfet_01v8_lvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "3u",
+          "defaultValue": "3u",
+          "help": "Total width across nf fingers in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "350n",
+          "defaultValue": "350n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Drain junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Source junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Drain junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Source junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 7
+        },
+        {
+          "name": "nrd",
+          "label": "NRD",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Drain diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 8
+        },
+        {
+          "name": "nrs",
+          "label": "NRS",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Source diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 9
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          3.5000000000000004e-07,
+          2.02e-05
+        ],
+        "widthPerFinger": 4.2e-07
+      },
+      "nativeSource": "models_fet.spice",
+      "unsupportedArguments": [
+        "ng"
+      ],
+      "acceptsSpiceScalars": true
+    },
+    {
+      "id": "sky130-nfet-03v3-nvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_03v3_nvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          5e-07,
+          9.09e-07
+        ],
+        "widthPerFinger": 4.2e-07
+      }
+    },
+    {
+      "id": "sky130-nfet-05v0-nvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_05v0_nvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "900n",
+          "defaultValue": "900n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          9e-07,
+          2.499e-05
+        ],
+        "widthPerFinger": 4.2e-07
+      }
+    },
+    {
+      "id": "sky130-nfet-g5v0d10v5",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_g5v0d10v5",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "10u",
+          "defaultValue": "10u",
+          "help": "Total width across nf fingers in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Drain junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Source junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Drain junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Source junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 7
+        },
+        {
+          "name": "nrd",
+          "label": "NRD",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Drain diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 8
+        },
+        {
+          "name": "nrs",
+          "label": "NRS",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Source diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 9
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          5.000000000000001e-07,
+          2.02e-05
+        ],
+        "widthPerFinger": 4.2e-07
+      },
+      "nativeSource": "models_fet.spice",
+      "unsupportedArguments": [
+        "ng"
+      ],
+      "acceptsSpiceScalars": true
+    },
+    {
+      "id": "sky130-nfet-g5v0d16v0",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_g5v0d16v0",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "ndmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5u",
+          "defaultValue": "5u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "5",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "700n",
+          "defaultValue": "700n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "0.7",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3
+        }
+      ],
+      "nativeElement": "xmain1.msky130_fd_pr__nfet_g5v0d16v0__base",
+      "modelledSizes": {
+        "bins": [
+          {
+            "length": [
+              6.95e-07,
+              7.05e-07
+            ],
+            "width": [
+              1.9995e-05,
+              2.00005e-05
+            ]
+          },
+          {
+            "length": [
+              6.95e-07,
+              7.05e-07
+            ],
+            "width": [
+              4.995e-06,
+              5.0005e-06
+            ]
+          },
+          {
+            "length": [
+              6.95e-07,
+              7.05e-07
+            ],
+            "width": [
+              4.995e-05,
+              6.0005e-05
+            ]
+          },
+          {
+            "length": [
+              2.195e-06,
+              2.25e-06
+            ],
+            "width": [
+              1.9995e-05,
+              2.0005e-05
+            ]
+          },
+          {
+            "length": [
+              2.195e-06,
+              2.25e-06
+            ],
+            "width": [
+              4.995e-06,
+              5.005e-06
+            ]
+          }
+        ],
+        "description": "W 5, 20 or 50–60 µm at L 0.7 µm, or W 5 or 20 µm at L 2.2 µm"
+      }
+    },
+    {
+      "id": "sky130-pfet-g5v0d16v0",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__pfet_g5v0d16v0",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pdmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5u",
+          "defaultValue": "5u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "5",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "660n",
+          "defaultValue": "660n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "0.7",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3
+        }
+      ],
+      "nativeElement": "xmain1.msky130_fd_pr__pfet_g5v0d16v0__base",
+      "modelledSizes": {
+        "bins": [
+          {
+            "length": [
+              6.55e-07,
+              6.65e-07
+            ],
+            "width": [
+              4.99e-06,
+              5.01e-05
+            ]
+          },
+          {
+            "length": [
+              2.15e-06,
+              2.17e-06
+            ],
+            "width": [
+              4.99e-06,
+              5.01e-05
+            ]
+          }
+        ],
+        "description": "W 5–50 µm at L 0.66 or 2.16 µm"
+      }
+    },
+    {
+      "id": "sky130-nfet-20v0",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_20v0",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "ndmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        }
+      ],
+      "fixedParameters": [
+        {
+          "name": "l",
+          "value": "2.95"
+        },
+        {
+          "name": "w",
+          "value": "29.41"
+        }
+      ],
+      "nativeElement": "m1"
+    },
+    {
+      "id": "sky130-nfet-20v0-nvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_20v0_nvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "ndmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        }
+      ],
+      "fixedParameters": [
+        {
+          "name": "l",
+          "value": "1.5"
+        },
+        {
+          "name": "w",
+          "value": "30"
+        }
+      ],
+      "nativeElement": "m1"
+    },
+    {
+      "id": "sky130-nfet-20v0-zvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__nfet_20v0_zvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "ndmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        }
+      ],
+      "fixedParameters": [
+        {
+          "name": "l",
+          "value": "5"
+        },
+        {
+          "name": "w",
+          "value": "30"
+        }
+      ],
+      "nativeElement": "m1"
+    },
+    {
+      "id": "sky130-pfet-20v0",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__pfet_20v0",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pdmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        }
+      ],
+      "fixedParameters": [
+        {
+          "name": "l",
+          "value": "0.5"
+        },
+        {
+          "name": "w",
+          "value": "30"
+        }
+      ],
+      "nativeElement": "m1"
+    },
+    {
+      "id": "sky130-pfet-01v8-hvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__pfet_01v8_hvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Total width across nf fingers in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "150n",
+          "defaultValue": "150n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Drain junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Source junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Drain junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Source junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 7
+        },
+        {
+          "name": "nrd",
+          "label": "NRD",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Drain diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 8
+        },
+        {
+          "name": "nrs",
+          "label": "NRS",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Source diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 9
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          1.5000000000000002e-07,
+          2.02e-05
+        ],
+        "widthPerFinger": 4.2e-07
+      },
+      "nativeSource": "models_fet.spice",
+      "unsupportedArguments": [
+        "ng"
+      ],
+      "acceptsSpiceScalars": true
+    },
+    {
+      "id": "sky130-special-nfet-01v8",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__special_nfet_01v8",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "360n",
+          "defaultValue": "360n",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "0.36",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "150n",
+          "defaultValue": "150n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "0.15",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          1.5e-07,
+          1.8e-07
+        ],
+        "widthPerFinger": 3.6e-07
+      }
+    },
+    {
+      "id": "sky130-special-pfet-01v8-hvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__special_pfet_01v8_hvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "360n",
+          "defaultValue": "360n",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "0.36",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "150n",
+          "defaultValue": "150n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "0.15",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          1.5e-07,
+          1.8e-07
+        ],
+        "widthPerFinger": 3.6e-07
+      }
+    },
+    {
+      "id": "sky130-pfet-g5v0d10v5",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__pfet_g5v0d10v5",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "D",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "20u",
+          "defaultValue": "20u",
+          "help": "Total width across nf fingers in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "nf",
+          "label": "NF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Drain junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm²",
+          "help": "Source junction area in µm². Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Drain junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "µm",
+          "help": "Source junction perimeter in µm. Leave empty to use the model default.",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "spiceOrder": 7
+        },
+        {
+          "name": "nrd",
+          "label": "NRD",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Drain diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 8
+        },
+        {
+          "name": "nrs",
+          "label": "NRS",
+          "required": false,
+          "editor": "text",
+          "displayRole": "none",
+          "unitHint": "squares",
+          "placeholder": "Model default",
+          "help": "Source diffusion squares. Omit for 0.14/W (total W in µm).",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "{0.14/w}",
+          "spiceOrder": 9
+        }
+      ],
+      "sizeLimits": {
+        "length": [
+          5.000000000000001e-07,
+          2.02e-05
+        ],
+        "widthPerFinger": 4.2e-07
+      },
+      "nativeSource": "models_fet.spice",
+      "unsupportedArguments": [
+        "ng"
+      ],
+      "acceptsSpiceScalars": true
+    },
+    {
+      "id": "sky130-res-generic-po",
+      "nativeSource": "models_resistors.spice",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__res_generic_po",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "resistor",
+      "deviceClass": "resistor",
+      "terminals": [
+        {
+          "targetName": "t1",
+          "nativeName": "r0",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "t2",
+          "nativeName": "r1",
+          "pinName": "2",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "0",
+          "spiceOrder": 1
+        }
+      ]
+    },
+    {
+      "id": "sky130-res-high-po",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__res_high_po",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "resistor",
+      "deviceClass": "resistor",
+      "nativeSource": "models_resistors.spice",
+      "acceptsSpiceScalars": true,
+      "terminals": [
+        {
+          "targetName": "R0",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "R1",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5.5u",
+          "defaultValue": "5.5u",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "mult",
+          "label": "MULT",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel resistor count unless m overrides it",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "alsoParallelM": true
+        }
+      ]
+    },
+    {
+      "id": "sky130-res-xhigh-po",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__res_xhigh_po",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "resistor",
+      "deviceClass": "resistor",
+      "nativeSource": "models_resistors.spice",
+      "acceptsSpiceScalars": true,
+      "terminals": [
+        {
+          "targetName": "R0",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "R1",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "nativeName": "sub",
+          "pinName": "B",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5.5u",
+          "defaultValue": "5.5u",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "mult",
+          "label": "MULT",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel resistor count unless m overrides it",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "alsoParallelM": true
+        }
+      ]
+    },
+    {
+      "id": "sky130-cap-mim-m3-1",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__cap_mim_m3_1",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "capacitor",
+      "deviceClass": "capacitor",
+      "nativeSource": "models_capacitors.spice",
+      "acceptsSpiceScalars": true,
+      "terminals": [
+        {
+          "targetName": "C0",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "C1",
+          "pinName": "2",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5u",
+          "defaultValue": "5u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5u",
+          "defaultValue": "5u",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "mf",
+          "label": "MF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel capacitor count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "alsoParallelM": true,
+          "profileCall": {
+            "profileId": "sky130-core-continuous-ngspice46-v1",
+            "name": "mult"
+          }
+        },
+        {
+          "name": "mult",
+          "label": "Mismatch count",
+          "unitHint": "",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "targetDefaultValue": "1",
+          "displayRole": "none",
+          "spiceOrder": 3,
+          "authoringVisibility": "compatibility",
+          "help": "Continuous wrapper mismatch count. Use m for parallel copies."
+        }
+      ]
+    },
+    {
+      "id": "sky130-cap-mim-m3-2",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__cap_mim_m3_2",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "capacitor",
+      "deviceClass": "capacitor",
+      "nativeSource": "models_capacitors.spice",
+      "acceptsSpiceScalars": true,
+      "terminals": [
+        {
+          "targetName": "C0",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "C1",
+          "pinName": "2",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5u",
+          "defaultValue": "5u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5u",
+          "defaultValue": "5u",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1
+        },
+        {
+          "name": "mf",
+          "label": "MF",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel capacitor count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "alsoParallelM": true,
+          "profileCall": {
+            "profileId": "sky130-core-continuous-ngspice46-v1",
+            "name": "mult"
+          }
+        },
+        {
+          "name": "mult",
+          "label": "Mismatch count",
+          "unitHint": "",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "targetDefaultValue": "1",
+          "displayRole": "none",
+          "spiceOrder": 3,
+          "authoringVisibility": "compatibility",
+          "help": "Continuous wrapper mismatch count. Use m for parallel copies."
+        }
+      ]
+    },
+    {
+      "id": "sky130-cap-var-lvt",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__cap_var_lvt",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "capacitor",
+      "deviceClass": "capacitor",
+      "terminals": [
+        {
+          "targetName": "C0",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "C1",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5u",
+          "defaultValue": "5u",
+          "help": "Width stored canonically in metres",
+          "displayRole": "width",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "5",
+          "spiceOrder": 0
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Length stored canonically in metres",
+          "displayRole": "length",
+          "targetUnit": "micrometre",
+          "targetDefaultValue": "0.5",
+          "spiceOrder": 1
+        },
+        {
+          "name": "vm",
+          "label": "VM",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "SKY130 varactor multiplicity",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2
+        }
+      ]
+    },
+    {
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__ind_03_90",
+      "invocationKind": "external-subcircuit",
+      "deviceClass": "inductor",
+      "parameters": [],
+      "id": "sky130-ind-03-90",
+      "symbolId": "center-tap-inductor",
+      "terminals": [
+        {
+          "targetName": "A",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "CT",
+          "pinName": "3",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "SUB",
+          "pinName": "SUB",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ]
+    },
+    {
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__ind_03_90",
+      "invocationKind": "external-subcircuit",
+      "deviceClass": "inductor",
+      "parameters": [],
+      "id": "sky130-ind-03-90-two-pin",
+      "symbolId": "inductor",
+      "legacy": true,
+      "terminals": [
+        {
+          "targetName": "A",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "CT",
+          "pinName": "CT",
+          "interaction": "property",
+          "role": "floating"
+        },
+        {
+          "targetName": "SUB",
+          "pinName": "SUB",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ]
+    },
+    {
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__ind_05_125",
+      "invocationKind": "external-subcircuit",
+      "deviceClass": "inductor",
+      "parameters": [],
+      "id": "sky130-ind-05-125",
+      "symbolId": "center-tap-inductor",
+      "terminals": [
+        {
+          "targetName": "A",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "CT",
+          "pinName": "3",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "SUB",
+          "pinName": "SUB",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ]
+    },
+    {
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__ind_05_125",
+      "invocationKind": "external-subcircuit",
+      "deviceClass": "inductor",
+      "parameters": [],
+      "id": "sky130-ind-05-125-two-pin",
+      "symbolId": "inductor",
+      "legacy": true,
+      "terminals": [
+        {
+          "targetName": "A",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "CT",
+          "pinName": "CT",
+          "interaction": "property",
+          "role": "floating"
+        },
+        {
+          "targetName": "SUB",
+          "pinName": "SUB",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ]
+    },
+    {
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__ind_05_220",
+      "invocationKind": "external-subcircuit",
+      "deviceClass": "inductor",
+      "parameters": [],
+      "id": "sky130-ind-05-220",
+      "symbolId": "center-tap-inductor",
+      "terminals": [
+        {
+          "targetName": "A",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "CT",
+          "pinName": "3",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "SUB",
+          "pinName": "SUB",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ]
+    },
+    {
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__ind_05_220",
+      "invocationKind": "external-subcircuit",
+      "deviceClass": "inductor",
+      "parameters": [],
+      "id": "sky130-ind-05-220-two-pin",
+      "symbolId": "inductor",
+      "legacy": true,
+      "terminals": [
+        {
+          "targetName": "A",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "CT",
+          "pinName": "CT",
+          "interaction": "property",
+          "role": "floating"
+        },
+        {
+          "targetName": "SUB",
+          "pinName": "SUB",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ]
+    },
+    {
+      "id": "sky130-pnp-05v5-w0p68l0p68",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__pnp_05v5_W0p68L0p68",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pnp",
+      "nativeSource": "models_bjt.spice",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "bjt",
+      "terminals": [
+        {
+          "targetName": "C",
+          "pinName": "C",
+          "interaction": "canvas",
+          "role": "substrate"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "E",
+          "pinName": "E",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sky130-pnp-05v5-w3p40l3p40",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__pnp_05v5_W3p40L3p40",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pnp",
+      "nativeSource": "models_bjt.spice",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "bjt",
+      "terminals": [
+        {
+          "targetName": "C",
+          "pinName": "C",
+          "interaction": "canvas",
+          "role": "substrate"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "E",
+          "pinName": "E",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sky130-npn-05v5-w1p00l1p00",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__npn_05v5_W1p00L1p00",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "npn",
+      "nativeSource": "models_bjt.spice",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "bjt",
+      "terminals": [
+        {
+          "targetName": "C",
+          "pinName": "C",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "B",
+          "pinName": "B",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "E",
+          "pinName": "E",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "S",
+          "pinName": "S",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "decimal",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sky130-diode-pw2nd-05v5",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__diode_pw2nd_05v5",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "diode",
+      "deviceClass": "diode",
+      "nativeSource": "models_diodes.spice",
+      "acceptsSpiceScalars": true,
+      "terminals": [
+        {
+          "targetName": "a",
+          "pinName": "A",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "c",
+          "pinName": "K",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "area",
+          "label": "Area",
+          "required": false,
+          "editor": "text",
+          "unitHint": "µm²",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Junction area in square micrometres, as the SKY130 wrapper takes it",
+          "displayRole": "none",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0.01,
+            "maximum": 1000000
+          }
+        },
+        {
+          "name": "perim",
+          "label": "Perimeter",
+          "required": false,
+          "editor": "text",
+          "unitHint": "µm",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Junction perimeter in micrometres, as the SKY130 wrapper takes it",
+          "displayRole": "none",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "maximum": 4000
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sky130-diode-pd2nw-05v5",
+      "libraryId": "sky130_fd_pr",
+      "masterName": "sky130_fd_pr__diode_pd2nw_05v5",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "diode",
+      "deviceClass": "diode",
+      "nativeSource": "models_diodes.spice",
+      "acceptsSpiceScalars": true,
+      "terminals": [
+        {
+          "targetName": "a",
+          "pinName": "A",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "c",
+          "pinName": "K",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "area",
+          "label": "Area",
+          "required": false,
+          "editor": "text",
+          "unitHint": "µm²",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Junction area in square micrometres, as the SKY130 wrapper takes it",
+          "displayRole": "none",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0.01,
+            "maximum": 1000000
+          }
+        },
+        {
+          "name": "perim",
+          "label": "Perimeter",
+          "required": false,
+          "editor": "text",
+          "unitHint": "µm",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Junction perimeter in micrometres, as the SKY130 wrapper takes it",
+          "displayRole": "none",
+          "targetDefaultValue": "1",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "maximum": 4000
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "ngspice X-line parallel multiplier",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "unitHint": "",
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    }
+  ]
+}

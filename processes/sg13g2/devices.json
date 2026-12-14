@@ -1,0 +1,1888 @@
+{
+  "densities": {
+    "grid": 5e-09,
+    "devices": {
+      "rsil": {
+        "kind": "resistor",
+        "sheetResistance": 7
+      },
+      "rppd": {
+        "kind": "resistor",
+        "sheetResistance": 260,
+        "bends": {
+          "parameter": "b",
+          "kappa": 1.85,
+          "spacing": 1.8e-07,
+          "max": 100
+        }
+      },
+      "rhigh": {
+        "kind": "resistor",
+        "sheetResistance": 1360,
+        "bends": {
+          "parameter": "b",
+          "kappa": 1.85,
+          "spacing": 1.8e-07,
+          "max": 100
+        }
+      },
+      "cap_cmim": {
+        "kind": "capacitor",
+        "area": 0.0015,
+        "perimeter": 4e-11,
+        "maxValue": 8e-12
+      }
+    }
+  },
+  "devices": [
+    {
+      "id": "sg13g2-lv-nmos",
+      "libraryId": "sg13g2_pr",
+      "nativeMosModel": "psp103",
+      "unsupportedArguments": [
+        "nf",
+        "nrd",
+        "nrs"
+      ],
+      "acceptsSpiceScalars": true,
+      "nativeSource": "models/sg13g2_moslv_mod.lib",
+      "nativeElement": "nsg13_lv_nmos",
+      "sizeLimits": {
+        "length": [
+          1.3e-07,
+          1e-05
+        ],
+        "widthPerFinger": 1.5000000000000002e-07,
+        "maximumWidthPerFinger": 1e-05,
+        "basis": "model characterization"
+      },
+      "masterName": "sg13_lv_nmos",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "d",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "g",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "s",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "b",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "150n",
+          "defaultValue": "150n",
+          "help": "Total width across ng gate fingers in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "0.35u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 1e-09,
+            "minimumSource": "PSP103",
+            "maximum": 1e-05,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "130n",
+          "defaultValue": "130n",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "0.34u",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 1e-09,
+            "minimumSource": "PSP103",
+            "maximum": 1e-05,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "ng",
+          "label": "NG",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Gate finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true,
+            "maximum": 100,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel device count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m²",
+          "help": "Drain junction area in m². Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m²",
+          "help": "Source junction area in m². Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m",
+          "help": "Drain junction perimeter in m. Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m",
+          "help": "Source junction perimeter in m. Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 7
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-lv-pmos",
+      "libraryId": "sg13g2_pr",
+      "nativeMosModel": "psp103",
+      "unsupportedArguments": [
+        "nf",
+        "nrd",
+        "nrs"
+      ],
+      "acceptsSpiceScalars": true,
+      "nativeSource": "models/sg13g2_moslv_mod.lib",
+      "nativeElement": "nsg13_lv_pmos",
+      "sizeLimits": {
+        "length": [
+          1.3e-07,
+          1e-05
+        ],
+        "widthPerFinger": 1.5000000000000002e-07,
+        "maximumWidthPerFinger": 1e-05,
+        "basis": "model characterization"
+      },
+      "masterName": "sg13_lv_pmos",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "d",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "g",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "s",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "b",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "150n",
+          "defaultValue": "150n",
+          "help": "Total width across ng gate fingers in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "0.35u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 1e-09,
+            "minimumSource": "PSP103",
+            "maximum": 1e-05,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "130n",
+          "defaultValue": "130n",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "0.28u",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 1e-09,
+            "minimumSource": "PSP103",
+            "maximum": 1e-05,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "ng",
+          "label": "NG",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Gate finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true,
+            "maximum": 100,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel device count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m²",
+          "help": "Drain junction area in m². Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m²",
+          "help": "Source junction area in m². Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m",
+          "help": "Drain junction perimeter in m. Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m",
+          "help": "Source junction perimeter in m. Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 7
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-hv-nmos",
+      "libraryId": "sg13g2_pr",
+      "nativeMosModel": "psp103",
+      "unsupportedArguments": [
+        "nf",
+        "nrd",
+        "nrs"
+      ],
+      "acceptsSpiceScalars": true,
+      "nativeSource": "models/sg13g2_moshv_mod.lib",
+      "nativeElement": "nsg13_hv_nmos",
+      "sizeLimits": {
+        "length": [
+          4.5000000000000003e-07,
+          1e-05
+        ],
+        "widthPerFinger": 3.0000000000000004e-07,
+        "maximumWidthPerFinger": 1e-05,
+        "basis": "model characterization"
+      },
+      "masterName": "sg13_hv_nmos",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "nmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "d",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "g",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "s",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "b",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "300n",
+          "defaultValue": "300n",
+          "help": "Total width across ng gate fingers in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "0.35u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 1e-09,
+            "minimumSource": "PSP103",
+            "maximum": 1e-05,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "450n",
+          "defaultValue": "450n",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "0.34u",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 1e-09,
+            "minimumSource": "PSP103",
+            "maximum": 1e-05,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "ng",
+          "label": "NG",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Gate finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true,
+            "maximum": 100,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel device count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m²",
+          "help": "Drain junction area in m². Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m²",
+          "help": "Source junction area in m². Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m",
+          "help": "Drain junction perimeter in m. Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m",
+          "help": "Source junction perimeter in m. Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 7
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-hv-pmos",
+      "libraryId": "sg13g2_pr",
+      "nativeMosModel": "psp103",
+      "unsupportedArguments": [
+        "nf",
+        "nrd",
+        "nrs"
+      ],
+      "acceptsSpiceScalars": true,
+      "nativeSource": "models/sg13g2_moshv_mod.lib",
+      "nativeElement": "nsg13_hv_pmos",
+      "sizeLimits": {
+        "length": [
+          4.0000000000000003e-07,
+          1e-05
+        ],
+        "widthPerFinger": 3.0000000000000004e-07,
+        "maximumWidthPerFinger": 1e-05,
+        "basis": "model characterization"
+      },
+      "masterName": "sg13_hv_pmos",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pmos",
+      "deviceClass": "mos",
+      "terminals": [
+        {
+          "targetName": "d",
+          "pinName": "D",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "g",
+          "pinName": "G",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "s",
+          "pinName": "S",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "b",
+          "pinName": "B",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "300n",
+          "defaultValue": "300n",
+          "help": "Total width across ng gate fingers in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "0.35u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 1e-09,
+            "minimumSource": "PSP103",
+            "maximum": 1e-05,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "400n",
+          "defaultValue": "400n",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "0.28u",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 1e-09,
+            "minimumSource": "PSP103",
+            "maximum": 1e-05,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "ng",
+          "label": "NG",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Gate finger count",
+          "displayRole": "finger-count",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true,
+            "maximum": 100,
+            "maximumSource": "PCell"
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel device count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "ad",
+          "label": "Drain junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m²",
+          "help": "Drain junction area in m². Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 4
+        },
+        {
+          "name": "as",
+          "label": "Source junction area",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m²",
+          "help": "Source junction area in m². Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 5
+        },
+        {
+          "name": "pd",
+          "label": "Drain junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m",
+          "help": "Drain junction perimeter in m. Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 6
+        },
+        {
+          "name": "ps",
+          "label": "Source junction perimeter",
+          "required": false,
+          "editor": "text",
+          "placeholder": "Model default",
+          "unitHint": "m",
+          "help": "Source junction perimeter in m. Leave empty to use the model default.",
+          "displayRole": "none",
+          "numericLimits": {
+            "minimum": 0
+          },
+          "targetDefaultValue": "0",
+          "spiceOrder": 7
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-npn13g2",
+      "libraryId": "sg13g2_pr",
+      "masterName": "npn13G2",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "npn",
+      "nativeSource": "models/sg13g2_hbt_mod.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "bjt",
+      "terminals": [
+        {
+          "targetName": "c",
+          "pinName": "C",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "b",
+          "pinName": "B",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "e",
+          "pinName": "E",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "bn",
+          "pinName": "S",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "le",
+          "label": "LE",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "900n",
+          "defaultValue": "900n",
+          "help": "Emitter mask length in metres",
+          "displayRole": "none",
+          "targetDefaultValue": "960n",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 9.000000000000001e-07,
+            "maximum": 9.000000000000001e-07
+          }
+        },
+        {
+          "name": "we",
+          "label": "WE",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "70n",
+          "defaultValue": "70n",
+          "help": "Emitter width in metres",
+          "displayRole": "none",
+          "targetDefaultValue": "120n",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 7e-08,
+            "maximum": 7e-08
+          }
+        },
+        {
+          "name": "Nx",
+          "label": "NX",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Emitter count, 1 to 10",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "integer": true,
+            "minimum": 1,
+            "maximum": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-npn13g2l",
+      "libraryId": "sg13g2_pr",
+      "masterName": "npn13G2l",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "npn",
+      "nativeSource": "models/sg13g2_hbt_mod.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "bjt",
+      "terminals": [
+        {
+          "targetName": "c",
+          "pinName": "C",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "b",
+          "pinName": "B",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "e",
+          "pinName": "E",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "bn",
+          "pinName": "S",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "le",
+          "label": "LE",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Emitter mask length in metres",
+          "displayRole": "none",
+          "targetDefaultValue": "2.5u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 1e-06,
+            "maximum": 2.4999999999999998e-06
+          }
+        },
+        {
+          "name": "we",
+          "label": "WE",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "70n",
+          "defaultValue": "70n",
+          "help": "Emitter width in metres",
+          "displayRole": "none",
+          "targetDefaultValue": "120n",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 7e-08,
+            "maximum": 7e-08
+          }
+        },
+        {
+          "name": "Nx",
+          "label": "NX",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Emitter count, 1 to 4",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "integer": true,
+            "minimum": 1,
+            "maximum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-npn13g2v",
+      "libraryId": "sg13g2_pr",
+      "masterName": "npn13G2v",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "npn",
+      "nativeSource": "models/sg13g2_hbt_mod.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "bjt",
+      "terminals": [
+        {
+          "targetName": "c",
+          "pinName": "C",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "b",
+          "pinName": "B",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "e",
+          "pinName": "E",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "bn",
+          "pinName": "S",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "le",
+          "label": "LE",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "1u",
+          "defaultValue": "1u",
+          "help": "Emitter mask length in metres",
+          "displayRole": "none",
+          "targetDefaultValue": "2.5u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 1e-06,
+            "maximum": 4.9999999999999996e-06
+          }
+        },
+        {
+          "name": "we",
+          "label": "WE",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "120n",
+          "defaultValue": "120n",
+          "help": "Emitter width in metres",
+          "displayRole": "none",
+          "targetDefaultValue": "120n",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 1.2000000000000002e-07,
+            "maximum": 1.2000000000000002e-07
+          }
+        },
+        {
+          "name": "Nx",
+          "label": "NX",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Emitter count, 1 to 4",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "integer": true,
+            "minimum": 1,
+            "maximum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-pnpmpa",
+      "libraryId": "sg13g2_pr",
+      "masterName": "pnpMPA",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "pnp",
+      "nativeSource": "models/sg13g2_hbt_mod.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "bjt",
+      "terminals": [
+        {
+          "targetName": "c",
+          "pinName": "C",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "b",
+          "pinName": "B",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "e",
+          "pinName": "E",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "a",
+          "label": "A",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m²",
+          "placeholder": "1.4p",
+          "defaultValue": "1.4p",
+          "help": "Emitter area in square metres",
+          "displayRole": "none",
+          "targetDefaultValue": "2p",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "p",
+          "label": "P",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5.4u",
+          "defaultValue": "5.4u",
+          "help": "Emitter perimeter in metres, unused by the deterministic card",
+          "displayRole": "none",
+          "targetDefaultValue": "6u",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel device count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-rsil",
+      "libraryId": "sg13g2_pr",
+      "masterName": "rsil",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "resistor",
+      "deviceClass": "resistor",
+      "nativeSource": "models/resistors_mod.lib",
+      "acceptsSpiceScalars": true,
+      "sizeLimits": {
+        "length": [
+          5.000000000000001e-07,
+          0.001
+        ],
+        "widthPerFinger": 5e-07
+      },
+      "terminals": [
+        {
+          "targetName": "1",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "2",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "bn",
+          "pinName": "B",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Width in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "500n",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "maximum": 0.001
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "500n",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel resistor count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-rppd",
+      "libraryId": "sg13g2_pr",
+      "masterName": "rppd",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "resistor",
+      "deviceClass": "resistor",
+      "nativeSource": "models/resistors_mod.lib",
+      "acceptsSpiceScalars": true,
+      "sizeLimits": {
+        "length": [
+          5.000000000000001e-07,
+          0.001
+        ],
+        "widthPerFinger": 5e-07
+      },
+      "terminals": [
+        {
+          "targetName": "1",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "2",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "bn",
+          "pinName": "B",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Width in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "500n",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "maximum": 0.001
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "500n",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "b",
+          "label": "B",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "0",
+          "defaultValue": "0",
+          "help": "Number of bends",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 0,
+            "integer": true,
+            "maximum": 100
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel resistor count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-rhigh",
+      "libraryId": "sg13g2_pr",
+      "masterName": "rhigh",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "resistor",
+      "deviceClass": "resistor",
+      "nativeSource": "models/resistors_mod.lib",
+      "acceptsSpiceScalars": true,
+      "sizeLimits": {
+        "length": [
+          9.600000000000001e-07,
+          0.001
+        ],
+        "widthPerFinger": 5e-07
+      },
+      "terminals": [
+        {
+          "targetName": "1",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "2",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "bn",
+          "pinName": "B",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "500n",
+          "defaultValue": "500n",
+          "help": "Width in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "500n",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "maximum": 0.001
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "960n",
+          "defaultValue": "960n",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "960n",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "b",
+          "label": "B",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "0",
+          "defaultValue": "0",
+          "help": "Number of bends",
+          "displayRole": "none",
+          "targetDefaultValue": "0",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 0,
+            "integer": true,
+            "maximum": 100
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel resistor count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-ptap1",
+      "libraryId": "sg13g2_pr",
+      "masterName": "ptap1",
+      "nativeSource": "models/resistors_mod.lib",
+      "acceptsSpiceScalars": true,
+      "invocationKind": "external-subcircuit",
+      "deviceClass": "resistor",
+      "symbolId": "resistor",
+      "terminals": [
+        {
+          "targetName": "1",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "2",
+          "pinName": "2",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "r",
+          "label": "Resistance",
+          "unitHint": "Ω",
+          "required": false,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "editor": "text",
+          "placeholder": "262.8",
+          "targetDefaultValue": "262.8",
+          "help": "Contact resistance in ohms.",
+          "displayRole": "value",
+          "spiceOrder": 0
+        },
+        {
+          "name": "w",
+          "label": "Width",
+          "unitHint": "m",
+          "required": false,
+          "numericLimits": {
+            "minimum": 7.8e-07,
+            "maximum": 10,
+            "maximumSource": "PCell"
+          },
+          "editor": "text",
+          "placeholder": "0.78u",
+          "targetDefaultValue": "0.78u",
+          "help": "Contact width in metres. The wrapper uses R to set resistance.",
+          "displayRole": "none",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "Length",
+          "unitHint": "m",
+          "required": false,
+          "numericLimits": {
+            "minimum": 7.8e-07,
+            "maximum": 10,
+            "maximumSource": "PCell"
+          },
+          "editor": "text",
+          "placeholder": "0.78u",
+          "targetDefaultValue": "0.78u",
+          "help": "Contact length in metres. The wrapper uses R to set resistance.",
+          "displayRole": "none",
+          "spiceOrder": 2
+        },
+        {
+          "name": "m",
+          "label": "Multiplier",
+          "unitHint": "",
+          "required": false,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "editor": "text",
+          "placeholder": "1",
+          "targetDefaultValue": "1",
+          "help": "ngspice parallel subcircuit multiplier.",
+          "displayRole": "multiplier",
+          "spiceOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-ntap1",
+      "libraryId": "sg13g2_pr",
+      "masterName": "ntap1",
+      "nativeSource": "models/resistors_mod.lib",
+      "acceptsSpiceScalars": true,
+      "invocationKind": "external-subcircuit",
+      "deviceClass": "resistor",
+      "symbolId": "resistor",
+      "terminals": [
+        {
+          "targetName": "1",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "2",
+          "pinName": "2",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "r",
+          "label": "Resistance",
+          "unitHint": "Ω",
+          "required": false,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "editor": "text",
+          "placeholder": "262.8",
+          "targetDefaultValue": "262.8",
+          "help": "Contact resistance in ohms.",
+          "displayRole": "value",
+          "spiceOrder": 0
+        },
+        {
+          "name": "w",
+          "label": "Width",
+          "unitHint": "m",
+          "required": false,
+          "numericLimits": {
+            "minimum": 7.8e-07,
+            "maximum": 0.01,
+            "maximumSource": "PCell"
+          },
+          "editor": "text",
+          "placeholder": "0.78u",
+          "targetDefaultValue": "0.78u",
+          "help": "Contact width in metres. The wrapper uses R to set resistance.",
+          "displayRole": "none",
+          "spiceOrder": 1
+        },
+        {
+          "name": "l",
+          "label": "Length",
+          "unitHint": "m",
+          "required": false,
+          "numericLimits": {
+            "minimum": 7.8e-07,
+            "maximum": 0.01,
+            "maximumSource": "PCell"
+          },
+          "editor": "text",
+          "placeholder": "0.78u",
+          "targetDefaultValue": "0.78u",
+          "help": "Contact length in metres. The wrapper uses R to set resistance.",
+          "displayRole": "none",
+          "spiceOrder": 2
+        },
+        {
+          "name": "m",
+          "label": "Multiplier",
+          "unitHint": "",
+          "required": false,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "editor": "text",
+          "placeholder": "1",
+          "targetDefaultValue": "1",
+          "help": "ngspice parallel subcircuit multiplier.",
+          "displayRole": "multiplier",
+          "spiceOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-cap-cmim",
+      "libraryId": "sg13g2_pr",
+      "masterName": "cap_cmim",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "capacitor",
+      "deviceClass": "capacitor",
+      "nativeSource": "models/capacitors_mod.lib",
+      "acceptsSpiceScalars": true,
+      "sizeLimits": {
+        "length": [
+          1.14e-06,
+          0.001
+        ],
+        "widthPerFinger": 1.14e-06
+      },
+      "terminals": [
+        {
+          "targetName": "PLUS",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "MINUS",
+          "pinName": "2",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "7u",
+          "defaultValue": "7u",
+          "help": "Width in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "7u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "maximum": 0.001
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "7u",
+          "defaultValue": "7u",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "7u",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel capacitor count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-cap-rfcmim",
+      "libraryId": "sg13g2_pr",
+      "masterName": "cap_rfcmim",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "capacitor",
+      "deviceClass": "capacitor",
+      "nativeSource": "models/capacitors_mod.lib",
+      "acceptsSpiceScalars": true,
+      "sizeLimits": {
+        "length": [
+          7e-06,
+          7.5e-05
+        ],
+        "maximumWidthPerFinger": 7.5e-05,
+        "widthPerFinger": 7e-06
+      },
+      "terminals": [
+        {
+          "targetName": "PLUS",
+          "pinName": "1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "MINUS",
+          "pinName": "2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "bn",
+          "pinName": "B",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "10u",
+          "defaultValue": "10u",
+          "help": "Width in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "7u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "maximum": 0.001
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "10u",
+          "defaultValue": "10u",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "7u",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "wfeed",
+          "label": "WFEED",
+          "required": false,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "5u",
+          "defaultValue": "5u",
+          "help": "Feed width in metres",
+          "displayRole": "none",
+          "targetDefaultValue": "2u",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 1e-06,
+            "maximum": 3e-05,
+            "widthClearance": 1.2e-06
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel capacitor count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-svaricap-hv",
+      "libraryId": "sg13g2_pr",
+      "masterName": "sg13_hv_svaricap",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "mos-varactor",
+      "deviceClass": "capacitor",
+      "sizeLimits": {
+        "length": [
+          3e-07,
+          8e-07
+        ],
+        "widthPerFinger": 3.74e-06
+      },
+      "terminals": [
+        {
+          "targetName": "G1",
+          "pinName": "G1",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "W",
+          "pinName": "W",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "G2",
+          "pinName": "G2",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "bn",
+          "pinName": "B",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "w",
+          "label": "W",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "3.74u",
+          "defaultValue": "3.74u",
+          "help": "Width in metres",
+          "displayRole": "width",
+          "targetDefaultValue": "3u",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "maximum": 9.74e-06
+          }
+        },
+        {
+          "name": "l",
+          "label": "L",
+          "required": true,
+          "editor": "text",
+          "unitHint": "m",
+          "placeholder": "300n",
+          "defaultValue": "300n",
+          "help": "Length in metres",
+          "displayRole": "length",
+          "targetDefaultValue": "600n",
+          "spiceOrder": 1,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        },
+        {
+          "name": "Nx",
+          "label": "NX",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Gate finger count, 1 to 10",
+          "displayRole": "none",
+          "targetDefaultValue": "1",
+          "spiceOrder": 2,
+          "numericLimits": {
+            "minimum": 1,
+            "integer": true,
+            "maximum": 10
+          }
+        },
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel varactor count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 3,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    }
+  ]
+}
