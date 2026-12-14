@@ -2,6 +2,15 @@
 
 This repository is the home for redistributable open process design kit (PDK) packages used by [Analog Canvas](https://github.com/cascode-ai/analog-canvas). Each package identifies the upstream revision, the files used by the simulator, and the numerical references that qualify those files.
 
+## Repository responsibilities
+
+| Owner | Responsibility |
+| --- | --- |
+| Analog Canvas PDKs | Maintain redistributable process assets, provenance, independent reference decks and expected values. Qualify and version the packages. |
+| Analog Canvas | Maintain the common device contract, editor, Project format, netlist generation, simulation runtime and integration tests. Select and verify the package versions shipped with the application. |
+
+The repository boundary describes the intended handoff. No packages have been published here yet. Analog Canvas still ships its existing assets. The placement of device definitions and simulation Profiles remains open for the migration design.
+
 ## Admission
 
 - Include only open PDK assets with verified redistribution terms. Check the model cards, compiled modules, supporting files and reference data separately.
