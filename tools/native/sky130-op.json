@@ -1,0 +1,39 @@
+{
+  "engine": {
+    "version": "ngspice-46",
+    "sha256": "d6609839deb46e9fc3ba1d7f2fd2c35d7f81c2b01d8c969cd82a41217697a423"
+  },
+  "models": {
+    "id": "sky130A-continuous",
+    "contentSha256": "dd557ad582948cf7d47b689dbd5e7311f8c1b796ac83ffebf5cc849576de0880"
+  },
+  "currentA": {
+    "sky130_fd_pr__nfet_03v3_nvt-base": -5.6582616024921945e-05,
+    "sky130_fd_pr__nfet_05v0_nvt-base": -2.0247827191846417e-05,
+    "sky130_fd_pr__nfet_g5v0d16v0-base": -3.4964988574504645e-05,
+    "sky130_fd_pr__pfet_g5v0d16v0-base": 1.4923713694529683e-05,
+    "sky130_fd_pr__nfet_20v0-base": -0.00011277665687390536,
+    "sky130_fd_pr__nfet_20v0_nvt-base": -0.00013497755408086983,
+    "sky130_fd_pr__nfet_20v0_zvt-base": -0.00010032429703120041,
+    "sky130_fd_pr__pfet_20v0-base": 7.531256917760754e-05,
+    "sky130_fd_pr__res_generic_po-base": -0.00019585062240663902,
+    "sky130_fd_pr__nfet_03v3_nvt-ff": -9.088595965346365e-05,
+    "sky130_fd_pr__nfet_05v0_nvt-ff": -3.0802775085344344e-05,
+    "sky130_fd_pr__nfet_g5v0d16v0-ff": -0.00012378190849233578,
+    "sky130_fd_pr__pfet_g5v0d16v0-ff": 4.394920372075237e-05,
+    "sky130_fd_pr__nfet_20v0-ff": -8.633836811756497e-05,
+    "sky130_fd_pr__nfet_20v0_nvt-ff": -0.00011026462207534149,
+    "sky130_fd_pr__nfet_20v0_zvt-ff": -7.729962777670081e-05,
+    "sky130_fd_pr__pfet_20v0-ff": 6.465369016118708e-05,
+    "sky130_fd_pr__res_generic_po-ff": -0.00038678360184878254,
+    "sky130_fd_pr__nfet_03v3_nvt-ss": -4.6662418541296505e-05,
+    "sky130_fd_pr__nfet_05v0_nvt-ss": -1.610679424771653e-05,
+    "sky130_fd_pr__nfet_g5v0d16v0-ss": -2.3012220052889114e-05,
+    "sky130_fd_pr__pfet_g5v0d16v0-ss": 6.538319817282009e-06,
+    "sky130_fd_pr__nfet_20v0-ss": -8.24289120773863e-05,
+    "sky130_fd_pr__nfet_20v0_nvt-ss": -0.00011273797117108137,
+    "sky130_fd_pr__nfet_20v0_zvt-ss": -8.421660105331288e-05,
+    "sky130_fd_pr__pfet_20v0-ss": 4.203198635678002e-05,
+    "sky130_fd_pr__res_generic_po-ss": -0.00019128630705394194
+  }
+}
