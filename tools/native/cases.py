@@ -82,6 +82,21 @@ def sky130():
             temperature=temp,
             variant=label,
         )
+    for name, channel in channels("tt"):
+        sign = -1 if name.startswith("p") else 1
+        for label, value in (("omitted", None), ("zero", 0), ("explicit", 2)):
+            extra = "" if value is None else "".join(
+                f" {key}={value}" for key in ("ad", "as", "pd", "ps", "nrd", "nrs")
+            )
+            yield device(
+                "sky130", "tt", SKY + name, "d g 0 0", channel + " m=1" + extra,
+                0.1 * sign, f"Vg g 0 {1.8 * sign}", ac=True, variant=label,
+            )
+    for name in ("ind_03_90", "ind_05_125", "ind_05_220"):
+        for hz in (1000000, 100000000):
+            row = device("sky130", "tt", SKY + name, "d 0 ct 0", ac=True, variant=str(hz))
+            row["analysis"] = f"ac lin 1 {hz} {hz}"
+            yield row
     for name in (
         "nfet_01v8 pfet_01v8 nfet_01v8_lvt pfet_01v8_lvt pfet_01v8_hvt "
         "nfet_g5v0d10v5 pfet_g5v0d10v5"

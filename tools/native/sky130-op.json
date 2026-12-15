@@ -5,7 +5,7 @@
   },
   "models": {
     "id": "sky130A-continuous",
-    "contentSha256": "dd557ad582948cf7d47b689dbd5e7311f8c1b796ac83ffebf5cc849576de0880"
+    "contentSha256": "b7bee71b600bc976e6079dac29562c4d29858c4b348181767b687fbe1ee00ea8"
   },
   "currentA": {
     "sky130_fd_pr__nfet_03v3_nvt-base": -5.6582616024921945e-05,

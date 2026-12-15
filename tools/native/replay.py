@@ -60,7 +60,7 @@ def measure(case, work, engine):
     )
     log = run.stdout + run.stderr
     if run.returncode or "Error:" in log or not (work / "data.txt").exists():
-        raise ValueError(case["id"] + "\n" + log[-1200:])
+        raise ValueError(case["id"] + "\n" + log[:1200] + log[-1200:])
     data = [list(map(float, line.split())) for line in (work / "data.txt").read_text().splitlines()]
     return dict(
         deck=deck, data=data, warnings=[s for s in log.splitlines() if "warning" in s.lower()]

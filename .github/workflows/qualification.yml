@@ -118,6 +118,8 @@ jobs:
           GF180_CAP_ACCEPTANCE_OUT: ${{ github.workspace }}/canvas/output/pdk/evidence/capacitors
           GF180_RESISTOR_EVIDENCE: ${{ github.workspace }}/canvas/output/pdk/evidence/resistors.json
         run: |
+          node ../pdks/tools/native/upgrade-replays.test.mjs .
+          node ../pdks/tools/native/upgrade-replays.mjs .
           pnpm exec vitest run --maxWorkers=2 apps/editor/src/features/simulation/browser-ngspice scripts/pdk-packages.test.mjs scripts/pdk-device-coverage.test.mjs
           jq -e '(.evidence | length) == 4550' output/pdk/evidence/mos-observed.json
       - uses: actions/upload-artifact@v4

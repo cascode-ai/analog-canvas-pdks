@@ -17,10 +17,10 @@
   "directory": "sky130-continuous",
   "engine": "builtin",
   "evidence": {
-    "model": "dd557ad582948cf7d47b689dbd5e7311f8c1b796ac83ffebf5cc849576de0880",
+    "model": "b7bee71b600bc976e6079dac29562c4d29858c4b348181767b687fbe1ee00ea8",
     "simulator": "a43b08726c808f67ea854519c99d1ec3eee3dcced73899cd53966888ad0f9766",
     "startup": "5ad94681e17bba379ac84d01fe7773458b34f9bbd77c127a3738f1af47ad5634",
-    "references": "2ebb7e8fb5b0dee36afe5305365c4fb74aec8e0803d129512fd6dcc42c4e7773",
+    "references": "fda8f473cd7590c7667e670feaec8c90c71ce7a00bc82c05921cc183d6d3c10b",
     "inputs": [
       "netlists/profile-mos/sky130-testbench.spice",
       "netlists/sky130-passives/expected.json",

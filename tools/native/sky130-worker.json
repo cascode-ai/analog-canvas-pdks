@@ -1,0 +1,147 @@
+{
+  "environment": {
+    "executor": "browser-wasm",
+    "reproducibility": "pinned",
+    "profileId": "sky130-core-continuous-ngspice46-v1",
+    "platform": "emscripten/wasm32",
+    "simulator": {
+      "name": "ngspice",
+      "version": "ngspice-46",
+      "binarySha256": "a43b08726c808f67ea854519c99d1ec3eee3dcced73899cd53966888ad0f9766"
+    },
+    "models": {
+      "id": "sky130A-continuous",
+      "contentSha256": "b7bee71b600bc976e6079dac29562c4d29858c4b348181767b687fbe1ee00ea8"
+    },
+    "processRelease": {
+      "id": "sky130",
+      "version": "1.0.2",
+      "revision": "afc63d29f811b65b9888b2133fd3348eefc92046",
+      "sha256": "e801774fb1528e4ee7efe6315c8ddcf72fd8d05965aff534327263c5a8debdd8"
+    },
+    "startupSha256": "5ad94681e17bba379ac84d01fe7773458b34f9bbd77c127a3738f1af47ad5634",
+    "fingerprint": "c70c6a9848134b1cc58cf2c3c9dedc59c2a0c968a9741428104cc621711a9c3d"
+  },
+  "samples": [
+    {
+      "id": "sky130_fd_pr__nfet_03v3_nvt-base",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt l=0.5 w=1 m=1",
+      "current": -0.00005658261602492195
+    },
+    {
+      "id": "sky130_fd_pr__nfet_05v0_nvt-base",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt l=0.9 w=1 m=1",
+      "current": -0.00002024782719184642
+    },
+    {
+      "id": "sky130_fd_pr__nfet_g5v0d16v0-base",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 l=0.7 w=5 m=1",
+      "current": -0.00003496498857450465
+    },
+    {
+      "id": "sky130_fd_pr__pfet_g5v0d16v0-base",
+      "call": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 l=0.66 w=5 m=1",
+      "current": 0.00001492371369452968
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0-base",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1",
+      "current": -0.0001127766568739054
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0_nvt-base",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1",
+      "current": -0.0001349775540808698
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0_zvt-base",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1",
+      "current": -0.0001003242970312004
+    },
+    {
+      "id": "sky130_fd_pr__pfet_20v0-base",
+      "call": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1",
+      "current": 0.00007531256917760754
+    },
+    {
+      "id": "sky130_fd_pr__nfet_03v3_nvt-ff",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt l=0.5 w=2 m=1",
+      "current": -0.00009088595965346365
+    },
+    {
+      "id": "sky130_fd_pr__nfet_05v0_nvt-ff",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt l=0.9 w=2 m=1",
+      "current": -0.00003080277508534434
+    },
+    {
+      "id": "sky130_fd_pr__nfet_g5v0d16v0-ff",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 l=0.7 w=20 m=1",
+      "current": -0.0001237819084923358
+    },
+    {
+      "id": "sky130_fd_pr__pfet_g5v0d16v0-ff",
+      "call": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 l=0.66 w=20 m=1",
+      "current": 0.00004394920372075237
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0-ff",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1",
+      "current": -0.00008633836811756497
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0_nvt-ff",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1",
+      "current": -0.0001102646220753415
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0_zvt-ff",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1",
+      "current": -0.00007729962777670081
+    },
+    {
+      "id": "sky130_fd_pr__pfet_20v0-ff",
+      "call": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1",
+      "current": 0.00006465369016118708
+    },
+    {
+      "id": "sky130_fd_pr__nfet_03v3_nvt-ss",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_03v3_nvt l=0.5 w=1 m=1",
+      "current": -0.0000466624185412965
+    },
+    {
+      "id": "sky130_fd_pr__nfet_05v0_nvt-ss",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_05v0_nvt l=0.9 w=1 m=1",
+      "current": -0.00001610679424771653
+    },
+    {
+      "id": "sky130_fd_pr__nfet_g5v0d16v0-ss",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_g5v0d16v0 l=0.7 w=5 m=1",
+      "current": -0.00002301222005288911
+    },
+    {
+      "id": "sky130_fd_pr__pfet_g5v0d16v0-ss",
+      "call": "Xdut d g 0 0 sky130_fd_pr__pfet_g5v0d16v0 l=0.66 w=5 m=1",
+      "current": 0.000006538319817282009
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0-ss",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0 l=2.95 w=29.41 m=1",
+      "current": -0.00008242891207738633
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0_nvt-ss",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_nvt l=1.5 w=30 m=1",
+      "current": -0.0001127379711710814
+    },
+    {
+      "id": "sky130_fd_pr__nfet_20v0_zvt-ss",
+      "call": "Xdut d g 0 0 sky130_fd_pr__nfet_20v0_zvt l=5 w=30 m=1",
+      "current": -0.00008421660105331288
+    },
+    {
+      "id": "sky130_fd_pr__pfet_20v0-ss",
+      "call": "Xdut d g 0 0 sky130_fd_pr__pfet_20v0 l=0.5 w=30 m=1",
+      "current": 0.00004203198635678002
+    }
+  ]
+}

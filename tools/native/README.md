@@ -65,13 +65,15 @@ It rejects terminal and width-unit changes. The Worker also executes a wrong
 
 * **SKY130** uses plain µm. The new TT poly point is also a normal Profile
   reference. Use positive W/L because the native zero-length default enters a
-  mismatch denominator. The eight FETs still fail Prepare with
-  `MODEL_SOURCE_PROFILE_CONFLICT`. Check their structural exports in raw mode
-  with VSS tied to zero. Mark them **export-only**, even when numerical results
-  agree. SDK `profile-mos.test.ts` requires a common editable geometry and
-  junction/series matrix. NVT lacks that interface, 16 V DMOS needs its bins,
-  and `browser-ngspice.test.ts` explicitly excludes 20 V. Keep the four fixed
-  channels from the package declarations. Omitting them can fail model lookup.
+  mismatch denominator. All sampled devices must pass Prepare. Preserve fixed
+  20 V channels, the 16 V bins and literal NVT dimensions. For all eight MOS
+  compare the 1 MHz TT drain admittance with AD/AS/PD/PS/NRD/NRS omitted,
+  all zero and all 2. Compare each emitted keyword as well as current.
+  For each of the three inductors drive A at 0.1 V with AC 1 V, B and SUB
+  grounded, CT open. At 1 and 100 MHz compare Z = −1/i(Vd) and L = Im(Z)/(2πf).
+  Apply 10 ppm plus 1 nΩ per impedance component or 1 aH for inductance.
+  These additions require the browser model tree. Do not claim inductor
+  support for the original hosted image.
   The 3.3/5 V NVT lengths are 0.5/0.9 µm, 16 V N/P lengths 0.7/0.66 µm at
   widths 5 or 20 µm. Compare [stored host currents](sky130-op.json) at
   TT/27 °C, FF/85 °C and SS/27 °C. The latter two use 1.5 V gate magnitude
@@ -99,18 +101,24 @@ pre-release comparison only. The baseline needs no plugin.
 
 ## Excluded from package qualification
 
-At the [pinned SKY130 source](https://github.com/fossi-foundation/skywater-pdk-libs-sky130_fd_pr/tree/afc63d29f811b65b9888b2133fd3348eefc92046/cells),
-the six Apache-2.0 wrappers are outside the continuous bundle. Preserve original
-notices with any redistribution. To reproduce the standalone probe, add only
-the indicated cell file via `.include` after the TT library, use 27 °C,
-`Va a 0 0.1 AC 1`, `Vg g 0 1` and `ac lin 1 1Meg 1Meg`. Inspect `i(va)`.
-Use the full `sky130_fd_pr__` prefix.
+With ngspice 46 on PATH, run the following from the repository root.
+Use an unmodified [SKY130 checkout](https://github.com/fossi-foundation/skywater-pdk-libs-sky130_fd_pr/tree/afc63d29f811b65b9888b2133fd3348eefc92046)
+and the IHP source and host modules above.
 
-| Cell and file suffix | X pins and parameters | Host outcome and remaining dependency |
+```sh
+python3 tools/native/dependencies.py "$SKY130"
+openvaf "$va/mosvar/mosvar.va" -o plan/host/mosvar.osdi
+python3 tools/native/mosvar.py plan/host plan/host/mosvar.osdi
+```
+
+| Master after sky130_fd_pr__ | Missing input | TT follow-up and decision |
 | --- | --- | --- |
-| ind_03/ind_03_90, ind_05/ind_05_125, ind_05/ind_05_220, .model.spice | a 0 ct 0 | Standalone AC succeeds for each. Absent from the loaded library. Both drawings need CT/substrate and browser checks before inclusion. |
-| cap_var_lvt, .model.spice | a 0 0 | Undefined cnwvc_dld. Requires compatible corner parameters. |
-| special_nfet_01v8, special_pfet_01v8_hvt, .pm3.spice | a g 0 0, w=1 l=0.5 | Each lacks its own __toxe_mult. The separate binned corner dependencies are absent. |
+| cap_var_lvt | cnwvc_dld | models/corners/tt/nonfet.spice supplies it but leaves rnw unresolved. Hold for a complete well-resistance dependency set. |
+| special_nfet_01v8 | device-specific __toxe_mult | Its __tt.corner.spice includes the binned model. Resolve __toxe_slope and qualify the separate mismatch deck before admission. |
+| special_pfet_01v8_hvt | device-specific __toxe_mult | Its own TT include also needs __toxe_slope. Keep excluded until its own mismatch and corner set passes. |
+
+All three wrappers carry Apache-2.0 notices. Do not copy commented defaults
+or mix unrelated global corner decks into the continuous models.
 
 For SG13G2 use nominal, 27 °C, the same AC probe and
 `Xvar a 0 0 0 sg13_hv_svaricap w=5u l=600n`. The wrapper cannot resolve
@@ -119,5 +127,7 @@ OpenVAF and loading the additional host module resolves it. The browser needs
 a compatible wasm32 module, startup, hashes and independent replay. The
 [ASU/Si2 terms](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/verilog-a/mosvar/mosvar.va)
 require notices, product acknowledgement, export compliance and no charge for
-the code itself. Review all included files before redistribution. No upstream
-cells or new modules are bundled here.
+the code itself. Review all included files before redistribution. No MOSVAR
+modules are bundled here.
+
+See [expansion experiments](expansion.md) for unbound candidates and mismatch controls.
