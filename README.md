@@ -66,6 +66,17 @@ use one `<process-id>.json` array. Probes default to OP. For AC specify
 `pnpm exec vitest run process-reference.test.ts`. Use the
 [qualification workflow](.github/workflows/qualification.yml) for full coverage.
 
+Before the full browser suite, install the SKY130 1.0.2 Worker observations
+once in the disposable SDK. The pinned SDK ships 1.0.1 replay inputs.
+Keep the independent decks and tolerances unchanged. Retire this adapter
+when moving to an SDK that already ships the new inputs.
+
+```sh
+node ../pdks/tools/native/upgrade-replays.test.mjs .
+node ../pdks/tools/native/upgrade-replays.mjs .
+pnpm exec vitest run device-replay.test.ts process-reference.test.ts
+```
+
 ### Review, adoption and publication
 
 1. **Contributors** own the proposed change and reproducer. Recheck saved
