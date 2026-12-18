@@ -9,7 +9,8 @@ Original repository material is available under [AGPL-3.0-only](LICENSE.md). Pub
 | Repository | Responsibility |
 | --- | --- |
 | Analog Canvas PDKs | Per-process declarations, simulator assets, licenses, provenance, native references and package qualification |
-| Analog Canvas | [Process contract](https://github.com/cascode-ai/analog-canvas/blob/main/docs/specs/process-packages.md), shared symbols, editor, Project format, netlist generation, engine builds and application integration |
+| [Analog Canvas](https://github.com/cascode-ai/analog-canvas#contributing) | [Process contract](https://github.com/cascode-ai/analog-canvas/blob/main/docs/specs/process-packages.md), shared symbols, editor, Project format, netlist generation, engine builds and application integration |
+| [Plugins](https://github.com/cascode-ai/analog-canvas-plugins/blob/main/CONTRIBUTING.md) | External integrations |
 
 Each process has its own version in `versions.json`. GitHub Releases pair the exact archive and its SHA-256 digest with the source commit. Canvas selects the versions it ships with its own Web, regional and offline builds.
 
