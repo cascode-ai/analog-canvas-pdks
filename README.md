@@ -69,8 +69,10 @@ use one `<process-id>.json` array. Probes default to OP. For AC specify
 
 Before the full browser suite, install the SKY130 1.0.2 Worker observations
 once in the disposable SDK. The pinned SDK ships 1.0.1 replay inputs.
-Keep the independent decks and tolerances unchanged. Retire this adapter
-when moving to an SDK that already ships the new inputs.
+The same command points the stored SG13G2 replays at the 1.0.1 model tree
+and requires their previous values exactly. Keep the independent decks and
+tolerances unchanged. Retire this adapter when moving to an SDK that already
+ships the new inputs.
 
 ```sh
 node ../pdks/tools/native/upgrade-replays.test.mjs .

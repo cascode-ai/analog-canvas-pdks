@@ -16,10 +16,6 @@
         "bondpad",
         "dantenna",
         "ddnwpsub",
-        "diodevdd_2kv",
-        "diodevdd_4kv",
-        "diodevss_2kv",
-        "diodevss_4kv",
         "dpantenna",
         "dpwdnw",
         "isolbox",
@@ -260,7 +256,13 @@
       "npn13G2l",
       "npn13G2v",
       "pnpMPA",
-      "cap_rfcmim"
+      "cap_rfcmim",
+      "diodevdd_2kv",
+      "diodevdd_4kv",
+      "diodevss_2kv",
+      "diodevss_4kv",
+      "nmoscl_2",
+      "nmoscl_4"
     ],
     "sections": [
       "nominal",
@@ -679,6 +681,158 @@
         "fixture": "netlists/sg13g2-passives/testbench.spice",
         "conditions": "27 and 85 °C. 0.1 V, source current at default R with omitted or 2 × 4 µm geometry and R=500 Ω with m=2.",
         "tolerance": "1 ppm plus 1e-16 A or S per component against adjacent expected.json."
+      },
+      {
+        "master": "diodevdd_2kv",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal",
+          "mos-ff_hbt-typ_res-typ_cap-typ"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C nominal and 85 °C FF. VDD 1.2 V with the pad 0.8 V above VDD, one and two copies. Well junction 0.6 V forward. Every pin current.",
+        "tolerance": "1 pA plus 10 ppm per pin current against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "diodevdd_2kv",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C, VDD 1.2 V, pad 0.6 V. Every pin current for 1 V at 1 MHz on the pad.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "diodevdd_4kv",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal",
+          "mos-ff_hbt-typ_res-typ_cap-typ"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C nominal and 85 °C FF. VDD 1.2 V with the pad 0.8 V above VDD, one and two copies. Well junction 0.6 V forward. Every pin current.",
+        "tolerance": "1 pA plus 10 ppm per pin current against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "diodevdd_4kv",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C, VDD 1.2 V, pad 0.6 V. Every pin current for 1 V at 1 MHz on the pad.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "diodevss_2kv",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal",
+          "mos-ff_hbt-typ_res-typ_cap-typ"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C nominal and 85 °C FF. VDD 1.2 V with the pad 0.8 V below VSS, one and two copies. Well junction 0.6 V forward. Every pin current.",
+        "tolerance": "1 pA plus 10 ppm per pin current against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "diodevss_2kv",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C, VDD 1.2 V, pad 0.6 V. Every pin current for 1 V at 1 MHz on the pad.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "diodevss_4kv",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal",
+          "mos-ff_hbt-typ_res-typ_cap-typ"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C nominal and 85 °C FF. VDD 1.2 V with the pad 0.8 V below VSS, one and two copies. Well junction 0.6 V forward. Every pin current.",
+        "tolerance": "1 pA plus 10 ppm per pin current against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "diodevss_4kv",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C, VDD 1.2 V, pad 0.6 V. Every pin current for 1 V at 1 MHz on the pad.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "nmoscl_2",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal",
+          "mos-ff_hbt-typ_res-typ_cap-typ",
+          "mos-ss_hbt-typ_res-typ_cap-typ"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "Nominal and SS at 27 °C, FF at 85 °C. VDD at 1.2, 3.3 and -0.7 V, and two copies at 3.3 V. Both pin currents. No snapback or protection rating.",
+        "tolerance": "1 pA plus 10 ppm per pin current against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "nmoscl_2",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C, VDD 1.2 V. Both pin currents for 1 V at 1 MHz on VDD.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "nmoscl_4",
+        "analyses": [
+          "op"
+        ],
+        "corners": [
+          "nominal",
+          "mos-ff_hbt-typ_res-typ_cap-typ",
+          "mos-ss_hbt-typ_res-typ_cap-typ"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "Nominal and SS at 27 °C, FF at 85 °C. VDD at 1.2, 3.3 and -0.7 V, and two copies at 3.3 V. Both pin currents. No snapback or protection rating.",
+        "tolerance": "1 pA plus 10 ppm per pin current against native ngspice 46 on the device cards alone, without the ESD subcircuits."
+      },
+      {
+        "master": "nmoscl_4",
+        "analyses": [
+          "ac"
+        ],
+        "corners": [
+          "nominal"
+        ],
+        "fixture": "fixtures/process-references/sg13g2.json",
+        "conditions": "27 °C, VDD 1.2 V. Both pin currents for 1 V at 1 MHz on VDD.",
+        "tolerance": "10 aA plus 10 ppm per current component against native ngspice 46 on the device cards alone, without the ESD subcircuits."
       }
     ],
     "platform": "emscripten/wasm32",
@@ -687,7 +841,7 @@
     },
     "models": {
       "root": "/opt/sg13g2",
-      "contentSha256": "7fbb502f5f56e76ca957306f0df596b382ab4f1bf84e4981ae1a10a42b42e00e"
+      "contentSha256": "62582b63e7922c90930cd60eb3091c02b91ec54d7507ba12b96ecdb655b255ea"
     }
   }
 }

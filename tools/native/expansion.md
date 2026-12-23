@@ -2,7 +2,7 @@
 
 These are engineering priorities, separate from Profile admission. Re-run
 `inventory` against the pinned [SKY130](../../processes/sky130/licenses/SOURCE.md)
-and [SG13G2](../../processes/sg13g2/manifest.json) inputs. All 17 candidates
+and [SG13G2](../../processes/sg13g2/manifest.json) inputs. All 15 candidates
 already have reachable declarations. Reuse their package terms and preserve
 notices. A reachable declaration alone establishes neither loading all its
 dependencies nor numerical equivalence. Each row needs a drawing and binding,
@@ -30,11 +30,11 @@ and ongoing maintenance respectively.
 | 3 | npn13G2_5t | Electrothermal gain stage. Verify C B E BN T, thermal termination and self-heating. | High / high |
 | 3 | npn13G2l_5t | Low-current variant. Repeat at reduced collector drive with distinct BN and T. | High / high |
 | 3 | npn13G2v_5t | Voltage variant. Independently check thermal dynamics, gain and convergence. | High / high |
-| 5 | nmoscl_2 | Rail clamp. Check VDD/VSS ordering, ramp current and internal model closure. | High / high |
-| 5 | nmoscl_4 | Larger clamp. Compare ramp and recovery with the smaller cell. | High / high |
 
-Clamp experiments cannot establish protection ratings. For each thermal device
-confirm that the selected engine supports its heat network before exposing T.
+For each thermal device confirm that the selected engine supports its heat
+network before exposing T. SG13G2 1.0.1 registers `nmoscl_2` and `nmoscl_4`
+with their DC and AC currents only. Those checks cannot establish protection
+ratings.
 
 ## Unresolved declarations
 

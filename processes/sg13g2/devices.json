@@ -1883,6 +1883,276 @@
           }
         }
       ]
+    },
+    {
+      "id": "sg13g2-diodevdd-2kv",
+      "libraryId": "sg13g2_pr",
+      "masterName": "diodevdd_2kv",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "diode",
+      "nativeSource": "models/sg13g2_esd.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "diode",
+      "terminals": [
+        {
+          "targetName": "VDD",
+          "pinName": "K",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "PAD",
+          "pinName": "A",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "VSS",
+          "pinName": "VSS",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel diode count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-diodevdd-4kv",
+      "libraryId": "sg13g2_pr",
+      "masterName": "diodevdd_4kv",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "diode",
+      "nativeSource": "models/sg13g2_esd.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "diode",
+      "terminals": [
+        {
+          "targetName": "VDD",
+          "pinName": "K",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "PAD",
+          "pinName": "A",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "VSS",
+          "pinName": "VSS",
+          "interaction": "property",
+          "role": "substrate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel diode count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-diodevss-2kv",
+      "libraryId": "sg13g2_pr",
+      "masterName": "diodevss_2kv",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "diode",
+      "nativeSource": "models/sg13g2_esd.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "diode",
+      "terminals": [
+        {
+          "targetName": "VDD",
+          "pinName": "VDD",
+          "interaction": "property",
+          "supply": "VDD"
+        },
+        {
+          "targetName": "PAD",
+          "pinName": "K",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "VSS",
+          "pinName": "A",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel diode count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-diodevss-4kv",
+      "libraryId": "sg13g2_pr",
+      "masterName": "diodevss_4kv",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "diode",
+      "nativeSource": "models/sg13g2_esd.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "diode",
+      "terminals": [
+        {
+          "targetName": "VDD",
+          "pinName": "VDD",
+          "interaction": "property",
+          "supply": "VDD"
+        },
+        {
+          "targetName": "PAD",
+          "pinName": "K",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "VSS",
+          "pinName": "A",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel diode count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-nmoscl-2",
+      "libraryId": "sg13g2_pr",
+      "masterName": "nmoscl_2",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "diode",
+      "nativeSource": "models/sg13g2_moslv_mod.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "diode",
+      "terminals": [
+        {
+          "targetName": "VDD",
+          "pinName": "K",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "VSS",
+          "pinName": "A",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel clamp count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg13g2-nmoscl-4",
+      "libraryId": "sg13g2_pr",
+      "masterName": "nmoscl_4",
+      "invocationKind": "external-subcircuit",
+      "symbolId": "diode",
+      "nativeSource": "models/sg13g2_moslv_mod.lib",
+      "acceptsSpiceScalars": true,
+      "deviceClass": "diode",
+      "terminals": [
+        {
+          "targetName": "VDD",
+          "pinName": "K",
+          "interaction": "canvas"
+        },
+        {
+          "targetName": "VSS",
+          "pinName": "A",
+          "interaction": "canvas"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "m",
+          "label": "M",
+          "required": false,
+          "editor": "text",
+          "unitHint": "",
+          "placeholder": "1",
+          "defaultValue": "1",
+          "help": "Parallel clamp count",
+          "displayRole": "multiplier",
+          "targetDefaultValue": "1",
+          "spiceOrder": 0,
+          "numericLimits": {
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      ]
     }
   ]
 }

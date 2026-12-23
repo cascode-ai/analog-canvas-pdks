@@ -83,6 +83,13 @@ It rejects terminal and width-unit changes. The Worker also executes a wrong
   with other families nominal, 85 °C, doubled W and reduced gate drive.
   Exercise GF180 resistor, MIM, junction and bipolar FF/SS sections separately
   using the alternate dimensions or biases in their archived families.
+* **SG13G2 ESD cells** have their own [direct decks](../../processes/sg13g2/qualification/netlists/sg13g2-esd/reference.sp)
+  because a wrapper call cannot check its own pin order. They place the diode
+  and PSP cards without the ESD subcircuits and record every pin current.
+  Run them with host ngspice 46 in `processes/sg13g2/models/models` after
+  loading `psp103.osdi`. The [Canvas cases](../../processes/sg13g2/qualification/fixtures/process-references/sg13g2.json)
+  call the subcircuits. Agreement says nothing about snapback, trigger
+  voltage or a protection rating.
 * [Circuits](circuits.py) cover divider, inverter, mirror, common source,
   differential pair, five-transistor OTA and three-stage ring. Average rising
   0.9 V ring crossings after 5 ns through 30 ns, within 1%. The OTA has a

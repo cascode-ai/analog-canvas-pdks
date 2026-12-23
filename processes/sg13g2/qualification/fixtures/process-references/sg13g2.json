@@ -1,0 +1,1222 @@
+[
+  {
+    "master": "diodevdd_2kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X1a k1a p1a s1a diodevdd_2kv\nX1b k1b p1b s1b diodevdd_2kv\nX1c k1c p1c s1c diodevdd_2kv m=2",
+    "stimulus": "V1ak k1a 0 1.2\nV1ap p1a 0 2.0\nV1as s1a 0 0\nV1bk k1b 0 -0.6\nV1bp p1b 0 -0.6\nV1bs s1b 0 0\nV1ck k1c 0 1.2\nV1cp p1c 0 2.0\nV1cs s1c 0 0\n.temp 27\n.control\nop\nwrite out.raw i(v1ak) i(v1ap) i(v1as) i(v1bk) i(v1bp) i(v1bs) i(v1ck) i(v1cp) i(v1cs)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v1ak)",
+        "value": 0.00013389898679633336,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1ap)",
+        "value": -0.0001338989880345642,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1as)",
+        "value": 1.2382419882265028e-12,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1bk)",
+        "value": 0.00044749133232542884,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1bp)",
+        "value": 1.3877787807814457e-17,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1bs)",
+        "value": -0.0004474913323254273,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1ck)",
+        "value": 0.0002677979733179403,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1cp)",
+        "value": -0.0002677979745943637,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1cs)",
+        "value": 1.2764839764530444e-12,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevdd_4kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X2a k2a p2a s2a diodevdd_4kv\nX2b k2b p2b s2b diodevdd_4kv\nX2c k2c p2c s2c diodevdd_4kv m=2",
+    "stimulus": "V2ak k2a 0 1.2\nV2ap p2a 0 2.0\nV2as s2a 0 0\nV2bk k2b 0 -0.6\nV2bp p2b 0 -0.6\nV2bs s2b 0 0\nV2ck k2c 0 1.2\nV2cp p2c 0 2.0\nV2cs s2c 0 0\n.temp 27\n.control\nop\nwrite out.raw i(v2ak) i(v2ap) i(v2as) i(v2bk) i(v2bp) i(v2bs) i(v2ck) i(v2cp) i(v2cs)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v2ak)",
+        "value": 0.00026779797332964796,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2ap)",
+        "value": -0.0002677979745943637,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2as)",
+        "value": 1.2647748910684487e-12,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2bk)",
+        "value": 0.0006731502750812746,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2bp)",
+        "value": 0.0,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2bs)",
+        "value": -0.0006731502750812738,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2ck)",
+        "value": 0.0005355959470808372,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2cp)",
+        "value": -0.0005355959484103501,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2cs)",
+        "value": 1.3295497821369208e-12,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevss_2kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X3a k3a p3a s3a diodevss_2kv\nX3b k3b p3b s3b diodevss_2kv\nX3c k3c p3c s3c diodevss_2kv m=2",
+    "stimulus": "V3ak k3a 0 1.2\nV3ap p3a 0 -0.8\nV3as s3a 0 0\nV3bk k3b 0 -0.6\nV3bp p3b 0 0\nV3bs s3b 0 0\nV3ck k3c 0 1.2\nV3cp p3c 0 -0.8\nV3cs s3c 0 0\n.temp 27\n.control\nop\nwrite out.raw i(v3ak) i(v3ap) i(v3as) i(v3bk) i(v3bp) i(v3bs) i(v3ck) i(v3cp) i(v3cs)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v3ak)",
+        "value": -1.238241988226503e-12,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3ap)",
+        "value": 0.00026665179870819563,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3as)",
+        "value": -0.000266651797469954,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3bk)",
+        "value": 0.0004474913323254271,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3bp)",
+        "value": -1.276583328869648e-47,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3bs)",
+        "value": -0.0004474913323254273,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3ck)",
+        "value": -1.276483976453044e-12,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3cp)",
+        "value": 0.0005333035966572364,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3cs)",
+        "value": -0.0005333035953807528,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevss_4kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X4a k4a p4a s4a diodevss_4kv\nX4b k4b p4b s4b diodevss_4kv\nX4c k4c p4c s4c diodevss_4kv m=2",
+    "stimulus": "V4ak k4a 0 1.2\nV4ap p4a 0 -0.8\nV4as s4a 0 0\nV4bk k4b 0 -0.6\nV4bp p4b 0 0\nV4bs s4b 0 0\nV4ck k4c 0 1.2\nV4cp p4c 0 -0.8\nV4cs s4c 0 0\n.temp 27\n.control\nop\nwrite out.raw i(v4ak) i(v4ap) i(v4as) i(v4bk) i(v4bp) i(v4bs) i(v4ck) i(v4cp) i(v4cs)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v4ak)",
+        "value": -1.264774891068449e-12,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4ap)",
+        "value": 0.0005333035966572364,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4as)",
+        "value": -0.000533303595392462,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4bk)",
+        "value": 0.0006731502750812728,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4bp)",
+        "value": -8.181260679293686e-50,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4bs)",
+        "value": -0.0006731502750812738,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4ck)",
+        "value": -1.329549782136921e-12,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4cp)",
+        "value": 0.001066607192555316,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4cs)",
+        "value": -0.001066607191225769,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "nmoscl_2",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X5a k5a s5a nmoscl_2\nX5b k5b s5b nmoscl_2\nX5c k5c s5c nmoscl_2\nX5d k5d s5d nmoscl_2 m=2",
+    "stimulus": "V5ak k5a 0 1.2\nV5as s5a 0 0\nV5bk k5b 0 3.3\nV5bs s5b 0 0\nV5ck k5c 0 -0.7\nV5cs s5c 0 0\nV5dk k5d 0 3.3\nV5ds s5d 0 0\n.temp 27\n.control\nop\nwrite out.raw i(v5ak) i(v5as) i(v5bk) i(v5bs) i(v5ck) i(v5cs) i(v5dk) i(v5ds)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v5ak)",
+        "value": -4.301194718451917e-07,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5as)",
+        "value": 4.301194718451918e-07,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5bk)",
+        "value": -5.077168774991493e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5bs)",
+        "value": 5.0771687749914985e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5ck)",
+        "value": 0.024850803901433297,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5cs)",
+        "value": -0.02485080390143331,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5dk)",
+        "value": -1.015433424998298e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5ds)",
+        "value": 1.0154334249983008e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "nmoscl_4",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X6a k6a s6a nmoscl_4\nX6b k6b s6b nmoscl_4\nX6c k6c s6c nmoscl_4\nX6d k6d s6d nmoscl_4 m=2",
+    "stimulus": "V6ak k6a 0 1.2\nV6as s6a 0 0\nV6bk k6b 0 3.3\nV6bs s6b 0 0\nV6ck k6c 0 -0.7\nV6cs s6c 0 0\nV6dk k6d 0 3.3\nV6ds s6d 0 0\n.temp 27\n.control\nop\nwrite out.raw i(v6ak) i(v6as) i(v6bk) i(v6bs) i(v6ck) i(v6cs) i(v6dk) i(v6ds)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v6ak)",
+        "value": -4.301194983326199e-07,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6as)",
+        "value": 4.3011949833261996e-07,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6bk)",
+        "value": -5.077168822951712e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6bs)",
+        "value": 5.07716882295171e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6ck)",
+        "value": 0.024857271190305282,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6cs)",
+        "value": -0.02485727119030529,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6dk)",
+        "value": -1.015433434590342e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6ds)",
+        "value": 1.015433434590343e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevdd_2kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "mos-ff_hbt-typ_res-typ_cap-typ",
+    "circuit": "X1a k1a p1a s1a diodevdd_2kv\nX1b k1b p1b s1b diodevdd_2kv\nX1c k1c p1c s1c diodevdd_2kv m=2",
+    "stimulus": "V1ak k1a 0 1.2\nV1ap p1a 0 2.0\nV1as s1a 0 0\nV1bk k1b 0 -0.6\nV1bp p1b 0 -0.6\nV1bs s1b 0 0\nV1ck k1c 0 1.2\nV1cp p1c 0 2.0\nV1cs s1c 0 0\n.temp 85\n.control\nop\nwrite out.raw i(v1ak) i(v1ap) i(v1as) i(v1bk) i(v1bp) i(v1bs) i(v1ck) i(v1cp) i(v1cs)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v1ak)",
+        "value": 0.0012392184774225393,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1ap)",
+        "value": -0.001239218546385784,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1as)",
+        "value": 6.896324670080733e-11,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1bk)",
+        "value": 0.017028721205256003,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1bp)",
+        "value": 1.3877787807814457e-17,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1bs)",
+        "value": -0.017028721205256,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1ck)",
+        "value": 0.0024784369536753337,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1cp)",
+        "value": -0.002478437090401853,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1cs)",
+        "value": 1.3672649340161613e-10,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevdd_4kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "mos-ff_hbt-typ_res-typ_cap-typ",
+    "circuit": "X2a k2a p2a s2a diodevdd_4kv\nX2b k2b p2b s2b diodevdd_4kv\nX2c k2c p2c s2c diodevdd_4kv m=2",
+    "stimulus": "V2ak k2a 0 1.2\nV2ap p2a 0 2.0\nV2as s2a 0 0\nV2bk k2b 0 -0.6\nV2bp p2b 0 -0.6\nV2bs s2b 0 0\nV2ck k2c 0 1.2\nV2cp p2c 0 2.0\nV2cs s2c 0 0\n.temp 85\n.control\nop\nwrite out.raw i(v2ak) i(v2ap) i(v2as) i(v2bk) i(v2bp) i(v2bs) i(v2ck) i(v2cp) i(v2cs)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v2ak)",
+        "value": 0.002478436974423362,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2ap)",
+        "value": -0.002478437090401853,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2as)",
+        "value": 1.1597847065611964e-10,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2bk)",
+        "value": 0.01654727566938144,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2bp)",
+        "value": 2.7755575615628914e-17,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2bs)",
+        "value": -0.01654727566938143,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2ck)",
+        "value": 0.004956873949412077,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2cp)",
+        "value": -0.004956874180169102,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2cs)",
+        "value": 2.3075694131224072e-10,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevss_2kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "mos-ff_hbt-typ_res-typ_cap-typ",
+    "circuit": "X3a k3a p3a s3a diodevss_2kv\nX3b k3b p3b s3b diodevss_2kv\nX3c k3c p3c s3c diodevss_2kv m=2",
+    "stimulus": "V3ak k3a 0 1.2\nV3ap p3a 0 -0.8\nV3as s3a 0 0\nV3bk k3b 0 -0.6\nV3bp p3b 0 0\nV3bs s3b 0 0\nV3ck k3c 0 1.2\nV3cp p3c 0 -0.8\nV3cs s3c 0 0\n.temp 85\n.control\nop\nwrite out.raw i(v3ak) i(v3ap) i(v3as) i(v3bk) i(v3bp) i(v3bs) i(v3ck) i(v3cp) i(v3cs)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v3ak)",
+        "value": -6.896324670080734e-11,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3ap)",
+        "value": 0.00211279616699718,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3as)",
+        "value": -0.002112796098033934,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3bk)",
+        "value": 0.01702872120525606,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3bp)",
+        "value": -2.255153933929103e-40,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3bs)",
+        "value": -0.017028721205256,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3ck)",
+        "value": -1.367264934016162e-10,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3cp)",
+        "value": 0.004225592333386527,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3cs)",
+        "value": -0.004225592196660034,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevss_4kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "mos-ff_hbt-typ_res-typ_cap-typ",
+    "circuit": "X4a k4a p4a s4a diodevss_4kv\nX4b k4b p4b s4b diodevss_4kv\nX4c k4c p4c s4c diodevss_4kv m=2",
+    "stimulus": "V4ak k4a 0 1.2\nV4ap p4a 0 -0.8\nV4as s4a 0 0\nV4bk k4b 0 -0.6\nV4bp p4b 0 0\nV4bs s4b 0 0\nV4ck k4c 0 1.2\nV4cp p4c 0 -0.8\nV4cs s4c 0 0\n.temp 85\n.control\nop\nwrite out.raw i(v4ak) i(v4ap) i(v4as) i(v4bk) i(v4bp) i(v4bs) i(v4ck) i(v4cp) i(v4cs)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v4ak)",
+        "value": -1.159784706561196e-10,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4ap)",
+        "value": 0.004225592333386527,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4as)",
+        "value": -0.004225592217408056,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4bk)",
+        "value": 0.01654727566938144,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4bp)",
+        "value": -1.468738996880772e-42,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4bs)",
+        "value": -0.01654727566938143,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4ck)",
+        "value": -2.307569413122408e-10,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4cp)",
+        "value": 0.008451184666165207,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4cs)",
+        "value": -0.00845118443540828,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "nmoscl_2",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "mos-ff_hbt-typ_res-typ_cap-typ",
+    "circuit": "X5a k5a s5a nmoscl_2\nX5b k5b s5b nmoscl_2\nX5c k5c s5c nmoscl_2\nX5d k5d s5d nmoscl_2 m=2",
+    "stimulus": "V5ak k5a 0 1.2\nV5as s5a 0 0\nV5bk k5b 0 3.3\nV5bs s5b 0 0\nV5ck k5c 0 -0.7\nV5cs s5c 0 0\nV5dk k5d 0 3.3\nV5ds s5d 0 0\n.temp 85\n.control\nop\nwrite out.raw i(v5ak) i(v5as) i(v5bk) i(v5bs) i(v5ck) i(v5cs) i(v5dk) i(v5ds)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v5ak)",
+        "value": -1.36570037034692e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5as)",
+        "value": 1.3657003703469194e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5bk)",
+        "value": -2.976507127514279e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5bs)",
+        "value": 2.9765071275142767e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5ck)",
+        "value": 0.02526402714299797,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5cs)",
+        "value": -0.02526402714299797,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5dk)",
+        "value": -5.953013925028558e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5ds)",
+        "value": 5.953013925028556e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "nmoscl_4",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "mos-ff_hbt-typ_res-typ_cap-typ",
+    "circuit": "X6a k6a s6a nmoscl_4\nX6b k6b s6b nmoscl_4\nX6c k6c s6c nmoscl_4\nX6d k6d s6d nmoscl_4 m=2",
+    "stimulus": "V6ak k6a 0 1.2\nV6as s6a 0 0\nV6bk k6b 0 3.3\nV6bs s6b 0 0\nV6ck k6c 0 -0.7\nV6cs s6c 0 0\nV6dk k6d 0 3.3\nV6ds s6d 0 0\n.temp 85\n.control\nop\nwrite out.raw i(v6ak) i(v6as) i(v6bk) i(v6bs) i(v6ck) i(v6cs) i(v6dk) i(v6ds)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v6ak)",
+        "value": -1.365700705644802e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6as)",
+        "value": 1.3657007056448023e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6bk)",
+        "value": -2.976507705890577e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6bs)",
+        "value": 2.9765077058905762e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6ck)",
+        "value": 0.02560777602585617,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6cs)",
+        "value": -0.02560777602585615,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6dk)",
+        "value": -5.953015081781156e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6ds)",
+        "value": 5.953015081781152e-05,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "nmoscl_2",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "mos-ss_hbt-typ_res-typ_cap-typ",
+    "circuit": "X5a k5a s5a nmoscl_2\nX5b k5b s5b nmoscl_2\nX5c k5c s5c nmoscl_2\nX5d k5d s5d nmoscl_2 m=2",
+    "stimulus": "V5ak k5a 0 1.2\nV5as s5a 0 0\nV5bk k5b 0 3.3\nV5bs s5b 0 0\nV5ck k5c 0 -0.7\nV5cs s5c 0 0\nV5dk k5d 0 3.3\nV5ds s5d 0 0\n.temp 27\n.control\nop\nwrite out.raw i(v5ak) i(v5as) i(v5bk) i(v5bs) i(v5ck) i(v5cs) i(v5dk) i(v5ds)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v5ak)",
+        "value": -7.602201164977767e-08,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5as)",
+        "value": 7.602201164977768e-08,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5bk)",
+        "value": -3.458826632924905e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5bs)",
+        "value": 3.458826632924908e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5ck)",
+        "value": 0.020110564558934767,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5cs)",
+        "value": -0.02011056455893476,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5dk)",
+        "value": -6.917649965849806e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5ds)",
+        "value": 6.9176499658498e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "nmoscl_4",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "mos-ss_hbt-typ_res-typ_cap-typ",
+    "circuit": "X6a k6a s6a nmoscl_4\nX6b k6b s6b nmoscl_4\nX6c k6c s6c nmoscl_4\nX6d k6d s6d nmoscl_4 m=2",
+    "stimulus": "V6ak k6a 0 1.2\nV6as s6a 0 0\nV6bk k6b 0 3.3\nV6bs s6b 0 0\nV6ck k6c 0 -0.7\nV6cs s6c 0 0\nV6dk k6d 0 3.3\nV6ds s6d 0 0\n.temp 27\n.control\nop\nwrite out.raw i(v6ak) i(v6as) i(v6bk) i(v6bs) i(v6ck) i(v6cs) i(v6dk) i(v6ds)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v6ak)",
+        "value": -7.602203637264197e-08,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6as)",
+        "value": 7.602203637264198e-08,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6bk)",
+        "value": -3.458826677847114e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6bs)",
+        "value": 3.4588266778471243e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6ck)",
+        "value": 0.020117031394773947,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6cs)",
+        "value": -0.02011703139477394,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6dk)",
+        "value": -6.917650055694239e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6ds)",
+        "value": 6.917650055694246e-06,
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevdd_2kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X1 k1 p1 s1 diodevdd_2kv",
+    "stimulus": "V1k k1 0 1.2\nV1p p1 0 0.6 AC 1\nV1s s1 0 0\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(v1k) i(v1p) i(v1s)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v1k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 1.19873972778616e-12,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 1.5498050702114977e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1p)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": -1.198749433051205e-12,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1p)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": -1.549805070211498e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 0.0,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v1s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 0.0,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevdd_4kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X2 k2 p2 s2 diodevdd_4kv",
+    "stimulus": "V2k k2 0 1.2\nV2p p2 0 0.6 AC 1\nV2s s2 0 0\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(v2k) i(v2p) i(v2s)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v2k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 1.3974794555891494e-12,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 3.0996101404466344e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2p)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": -1.397520987822531e-12,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2p)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": -3.099610140446634e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 0.0,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v2s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 0.0,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevss_2kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X3 k3 p3 s3 diodevss_2kv",
+    "stimulus": "V3k k3 0 1.2\nV3p p3 0 0.6 AC 1\nV3s s3 0 0\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(v3k) i(v3p) i(v3s)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v3k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 0.0,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 0.0,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3p)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": -1.166709376752022e-12,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3p)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": -1.708043842615312e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 1.1667093767520225e-12,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v3s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 1.7080438426153118e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "diodevss_4kv",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X4 k4 p4 s4 diodevss_4kv",
+    "stimulus": "V4k k4 0 1.2\nV4p p4 0 0.6 AC 1\nV4s s4 0 0\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(v4k) i(v4p) i(v4s)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v4k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 0.0,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 0.0,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4p)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": -1.333418753515203e-12,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4p)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": -3.416087685248753e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 1.3334187535152026e-12,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v4s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 3.416087685248754e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "nmoscl_2",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X5 k5 s5 nmoscl_2",
+    "stimulus": "V5k k5 0 1.2 AC 1\nV5s s5 0 0\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(v5k) i(v5s)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v5k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": -1.808559193251241e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": -8.625515148320276e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 1.8085591932512416e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v5s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 8.625515148320277e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  },
+  {
+    "master": "nmoscl_4",
+    "profileId": "ihp-sg13g2-complete-ngspice46-v2",
+    "section": "nominal",
+    "circuit": "X6 k6 s6 nmoscl_4",
+    "stimulus": "V6k k6 0 1.2 AC 1\nV6s s6 0 0\n.temp 27\n.control\nac lin 1 1Meg 1Meg\nwrite out.raw i(v6k) i(v6s)\n.endc",
+    "expected": [
+      {
+        "probe": "i(v6k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": -1.808559328884911e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6k)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": -1.157614309109586e-06,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "real"
+        },
+        "value": 1.8085593288849111e-07,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      },
+      {
+        "probe": "i(v6s)",
+        "ac": {
+          "frequencyHz": 1000000,
+          "component": "imag"
+        },
+        "value": 1.157614309109586e-06,
+        "absoluteTolerance": 1e-17,
+        "relativeTolerance": 1e-05
+      }
+    ]
+  }
+]
