@@ -138,6 +138,14 @@ def sg13g2():
         yield device("sg13g2", "nominal", name, "d 0 0", "w=1u l=8u")
     for name, pins in [("cap_cmim", "d 0"), ("cap_rfcmim", "d 0 0")]:
         yield device("sg13g2", "nominal", name, pins, "w=12u l=10u", ac=True)
+    # Pad 0.8 V beyond its rail, then the clamps in their off state.
+    for name, bias in [("diodevdd", 2), ("diodevss", -0.8)]:
+        for level in ("_2kv", "_4kv"):
+            yield device(
+                "sg13g2", "nominal", name + level, "k d 0", bias=bias, drive="Vk k 0 1.2"
+            )
+    for name in ("nmoscl_2", "nmoscl_4"):
+        yield device("sg13g2", "nominal", name, "d 0", bias=3.3)
 
 
 def gf180():
